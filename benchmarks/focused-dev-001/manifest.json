@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "phase": "development",
+  "seed": 326021,
+  "repetitions": 2,
+  "groups": [
+    {"id": "standard-stock", "fixture": {
+      "order": {"tenant": "tenant-1", "customer": "customer-1", "order": "order-1", "quantity": 2},
+      "stock": 3
+    }},
+    {"id": "protected-allocation", "fixture": {
+      "order": {"tenant": "tenant-2", "customer": "customer-2", "order": "order-2", "quantity": 4},
+      "stock": 7,
+      "protected_stock": 3
+    }}
+  ]
+}

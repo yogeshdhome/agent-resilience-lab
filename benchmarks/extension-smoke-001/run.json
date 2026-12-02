@@ -1,0 +1,91 @@
+{
+  "schema_version": 1,
+  "phase": "extension-development-smoke",
+  "run_id": "a0b2b1f2b2a44ed9a31ad4735b255595",
+  "manifest_sha256": "faebcb25f369886b78e184eea0713e98ee703e6926ab927a3b56548b8ef9a4c1",
+  "python": "3.12.10",
+  "platform": "Windows-11-10.0.26200-SP0",
+  "sqlite": "3.49.1",
+  "planned": [
+    {
+      "group": "scarce-stock",
+      "stratum": "application",
+      "profile": "opaque-loss",
+      "variant": "A1",
+      "idempotency": "durable",
+      "repetition": 1
+    },
+    {
+      "group": "scarce-stock",
+      "stratum": "application",
+      "profile": "precommit",
+      "variant": "A3",
+      "idempotency": "none",
+      "repetition": 1
+    },
+    {
+      "group": "scarce-stock",
+      "stratum": "application",
+      "profile": "opaque-loss",
+      "variant": "A3",
+      "idempotency": "durable",
+      "repetition": 1
+    },
+    {
+      "group": "scarce-stock",
+      "stratum": "application",
+      "profile": "opaque-loss",
+      "variant": "A3",
+      "idempotency": "none",
+      "repetition": 1
+    },
+    {
+      "group": "scarce-stock",
+      "stratum": "application",
+      "profile": "precommit",
+      "variant": "A3",
+      "idempotency": "durable",
+      "repetition": 1
+    },
+    {
+      "group": "scarce-stock",
+      "stratum": "application",
+      "profile": "opaque-loss",
+      "variant": "A0",
+      "idempotency": "none",
+      "repetition": 1
+    },
+    {
+      "group": "scarce-stock",
+      "stratum": "application",
+      "profile": "opaque-loss",
+      "variant": "A0",
+      "idempotency": "durable",
+      "repetition": 1
+    },
+    {
+      "group": "scarce-stock",
+      "stratum": "application",
+      "profile": "opaque-loss",
+      "variant": "A1",
+      "idempotency": "none",
+      "repetition": 1
+    },
+    {
+      "group": "scarce-stock",
+      "stratum": "application",
+      "profile": "opaque-loss",
+      "variant": "A2",
+      "idempotency": "durable",
+      "repetition": 1
+    },
+    {
+      "group": "scarce-stock",
+      "stratum": "application",
+      "profile": "opaque-loss",
+      "variant": "A2",
+      "idempotency": "none",
+      "repetition": 1
+    }
+  ]
+}

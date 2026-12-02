@@ -1,0 +1,222 @@
+{
+  "schema_version": 1,
+  "run_id": "9759a0dbf9f0470dad1dd1286de538a3",
+  "phase": "development",
+  "order_seed": 20813,
+  "started_utc": "2026-11-27T06:14:21.713845+00:00",
+  "platform": "Windows-11-10.0.26200-SP0",
+  "python": "3.12.10",
+  "sqlite": "3.49.1",
+  "source_hashes": {
+    "src/agent_resilience/__init__.py": "0e86aae7d650e1713408e9fdd637c920c867499eefc463722e6d1a7ae1c01ca3",
+    "src/agent_resilience/cli.py": "7029eb31c370b24be8a41226309c183e1d724f54388141f4b6d68ffc9229cf43",
+    "src/agent_resilience/crash.py": "4c07a2e31eab0798cd217addf947f29effaf1f1bc57cbdc745c1e548cf1d26ef",
+    "src/agent_resilience/crash_child.py": "88fc0e588c194b8aeecc8c51f90f7990b709d84989d8f2cb7e03f2ed8362cf83",
+    "src/agent_resilience/model.py": "0c6aa400dd6547e0ad800bc4ad9d54cc9f6842c6c1a03843a9700163e7a4758f",
+    "src/agent_resilience/order/__init__.py": "8df942d482b232f840e8329142aa7a2ccd7f717f9960d0280b33ffe537f28057",
+    "src/agent_resilience/order/cli.py": "960ddea613d824e054f49f1211e971bf635cb775647777fd5f9536df3a8f17cf",
+    "src/agent_resilience/order/crash_child.py": "a95e456802cec98eafd7d504f575c1844b9105b4683a244af9e780afca51b9b9",
+    "src/agent_resilience/order/crash_trial.py": "ee4dd70feebfeefe07a7c88071137e50738b783d03869fe7136960f867c4c236",
+    "src/agent_resilience/order/service.py": "9ecaf42b916454ba309034d20f420f1599d1d5282a5ec99e6cd225247d84565a",
+    "src/agent_resilience/order/verifier.py": "7c42d86929bd79184ac63e96aecdf7af6436c9f448e481b1193cbe8bd56ce3ac",
+    "src/agent_resilience/order/workflow.py": "6bb5fe81336a9ba622a4ef13e3afaa4acae4cfb0eeb030b1fe1f9fea3b8dc7f6",
+    "src/agent_resilience/receipt.py": "3757723f856f9b33d815d390367246152be576507c55f9b4ec6dc347571395ed",
+    "src/agent_resilience/windows_job.py": "42025ef909b38c10aa5750ead7678e266e553421dce55e8d18c03d31370c7e8c",
+    "uv.lock": "1c11c1c3e4a47118c25be2bee1d5845a70f52c808edd80edf307e8ffcfd2b321",
+    "pyproject.toml": "e648042796744541ad3441df1b5dcfb5b655ca5249ee8053133edf93034871fa",
+    "benchmarks/order_pilot.py": "ec08ffff07a9ad417af5502ff18e4d4dc81e46f5ca29e0b7d77d856b50020cff",
+    "benchmarks/order_pilot_protocol.md": "5be991a10a417a2267fdc50e666f326ecb4ecc6e87f8b1dcf9980f6fdf5e402e"
+  },
+  "planned": [
+    [
+      "lost-response",
+      "A1",
+      3
+    ],
+    [
+      "lost-response",
+      "A1",
+      1
+    ],
+    [
+      "lost-response",
+      "A3",
+      2
+    ],
+    [
+      "opaque-response",
+      "A1",
+      1
+    ],
+    [
+      "lost-response",
+      "A0",
+      3
+    ],
+    [
+      "clean",
+      "A1",
+      1
+    ],
+    [
+      "clean",
+      "A3",
+      3
+    ],
+    [
+      "lost-response",
+      "A2",
+      2
+    ],
+    [
+      "clean",
+      "A2",
+      1
+    ],
+    [
+      "opaque-response",
+      "A2",
+      1
+    ],
+    [
+      "opaque-response",
+      "A3",
+      2
+    ],
+    [
+      "lost-response",
+      "A0",
+      1
+    ],
+    [
+      "clean",
+      "A0",
+      1
+    ],
+    [
+      "opaque-response",
+      "A2",
+      2
+    ],
+    [
+      "clean",
+      "A1",
+      2
+    ],
+    [
+      "opaque-response",
+      "A3",
+      1
+    ],
+    [
+      "lost-response",
+      "A1",
+      2
+    ],
+    [
+      "opaque-response",
+      "A3",
+      3
+    ],
+    [
+      "clean",
+      "A0",
+      2
+    ],
+    [
+      "clean",
+      "A3",
+      1
+    ],
+    [
+      "clean",
+      "A2",
+      2
+    ],
+    [
+      "lost-response",
+      "A2",
+      1
+    ],
+    [
+      "clean",
+      "A1",
+      3
+    ],
+    [
+      "lost-response",
+      "A2",
+      3
+    ],
+    [
+      "clean",
+      "A3",
+      2
+    ],
+    [
+      "opaque-response",
+      "A0",
+      1
+    ],
+    [
+      "opaque-response",
+      "A2",
+      3
+    ],
+    [
+      "lost-response",
+      "A0",
+      2
+    ],
+    [
+      "opaque-response",
+      "A1",
+      2
+    ],
+    [
+      "lost-response",
+      "A3",
+      3
+    ],
+    [
+      "opaque-response",
+      "A0",
+      3
+    ],
+    [
+      "clean",
+      "A0",
+      3
+    ],
+    [
+      "opaque-response",
+      "A0",
+      2
+    ],
+    [
+      "opaque-response",
+      "A1",
+      3
+    ],
+    [
+      "clean",
+      "A2",
+      3
+    ],
+    [
+      "lost-response",
+      "A3",
+      1
+    ],
+    [
+      "worker-crash",
+      "A3",
+      1
+    ],
+    [
+      "opaque-worker-crash",
+      "A3",
+      1
+    ]
+  ]
+}

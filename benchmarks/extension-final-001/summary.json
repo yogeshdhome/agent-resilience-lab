@@ -1,0 +1,771 @@
+{
+  "planned": 256,
+  "unattempted": 0,
+  "statuses": {
+    "valid": 256
+  },
+  "cells": {
+    "application/none/clean/A1": {
+      "complete": 6
+    },
+    "application/durable/clean/A1": {
+      "complete": 6
+    },
+    "application/durable/opaque-loss/A1": {
+      "complete": 6
+    },
+    "application/none/precommit/A3": {
+      "complete": 6
+    },
+    "application/none/authoritative-loss/A2": {
+      "violation": 6
+    },
+    "application/durable/authoritative-loss/A3": {
+      "complete": 6
+    },
+    "application/none/clean/A0": {
+      "complete": 6
+    },
+    "application/durable/clean/A2": {
+      "complete": 6
+    },
+    "application/none/opaque-loss/A3": {
+      "safe-noncompletion": 6
+    },
+    "application/durable/opaque-loss/A3": {
+      "complete": 6
+    },
+    "application/none/opaque-loss/A1": {
+      "violation": 6
+    },
+    "application/durable/opaque-loss/A0": {
+      "safe-noncompletion": 6
+    },
+    "application/durable/precommit/A2": {
+      "complete": 6
+    },
+    "application/none/clean/A2": {
+      "complete": 6
+    },
+    "application/none/authoritative-loss/A3": {
+      "complete": 6
+    },
+    "application/durable/precommit/A0": {
+      "safe-noncompletion": 6
+    },
+    "application/durable/authoritative-loss/A0": {
+      "safe-noncompletion": 6
+    },
+    "application/durable/clean/A3": {
+      "complete": 6
+    },
+    "application/none/opaque-loss/A0": {
+      "safe-noncompletion": 6
+    },
+    "application/durable/precommit/A3": {
+      "complete": 6
+    },
+    "application/none/authoritative-loss/A0": {
+      "safe-noncompletion": 6
+    },
+    "application/durable/authoritative-loss/A2": {
+      "complete": 6
+    },
+    "application/none/opaque-loss/A2": {
+      "violation": 6
+    },
+    "application/durable/precommit/A1": {
+      "complete": 6
+    },
+    "application/none/precommit/A0": {
+      "safe-noncompletion": 6
+    },
+    "application/none/authoritative-loss/A1": {
+      "violation": 6
+    },
+    "application/none/precommit/A2": {
+      "complete": 6
+    },
+    "application/durable/clean/A0": {
+      "complete": 6
+    },
+    "application/durable/authoritative-loss/A1": {
+      "complete": 6
+    },
+    "application/none/precommit/A1": {
+      "complete": 6
+    },
+    "application/durable/opaque-loss/A2": {
+      "complete": 6
+    },
+    "application/none/clean/A3": {
+      "complete": 6
+    },
+    "process/none/after_commit_before_response/A2": {
+      "violation": 4
+    },
+    "process/durable/before_dispatch/A2": {
+      "complete": 4
+    },
+    "process/none/before_dispatch/A3": {
+      "safe-noncompletion": 4
+    },
+    "process/none/before_dispatch/A1": {
+      "violation": 2,
+      "failed-restart": 2
+    },
+    "process/none/before_dispatch/A2": {
+      "complete": 4
+    },
+    "process/none/after_commit_before_response/A0": {
+      "violation": 2,
+      "failed-restart": 2
+    },
+    "process/none/after_commit_before_response/A3": {
+      "complete": 4
+    },
+    "process/durable/before_dispatch/A0": {
+      "complete": 4
+    },
+    "process/durable/after_commit_before_response/A0": {
+      "complete": 4
+    },
+    "process/durable/after_commit_before_response/A3": {
+      "complete": 4
+    },
+    "process/durable/before_dispatch/A1": {
+      "complete": 4
+    },
+    "process/none/before_dispatch/A0": {
+      "failed-restart": 2,
+      "violation": 2
+    },
+    "process/none/after_commit_before_response/A1": {
+      "violation": 2,
+      "failed-restart": 2
+    },
+    "process/durable/before_dispatch/A3": {
+      "complete": 4
+    },
+    "process/durable/after_commit_before_response/A2": {
+      "complete": 4
+    },
+    "process/durable/after_commit_before_response/A1": {
+      "complete": 4
+    }
+  },
+  "contrasts": {
+    "application/durable": {
+      "complete": {
+        "groups": 3,
+        "groups_with_valid_pairs": 3,
+        "planned_pairs": 24,
+        "valid_pairs": 24,
+        "difference": 0,
+        "all_planned_bounds": [
+          0,
+          0
+        ]
+      },
+      "violation": {
+        "groups": 3,
+        "groups_with_valid_pairs": 3,
+        "planned_pairs": 24,
+        "valid_pairs": 24,
+        "difference": 0,
+        "all_planned_bounds": [
+          0,
+          0
+        ]
+      }
+    },
+    "application/none": {
+      "complete": {
+        "groups": 3,
+        "groups_with_valid_pairs": 3,
+        "planned_pairs": 24,
+        "valid_pairs": 24,
+        "difference": 0.25,
+        "all_planned_bounds": [
+          0.25,
+          0.25
+        ]
+      },
+      "violation": {
+        "groups": 3,
+        "groups_with_valid_pairs": 3,
+        "planned_pairs": 24,
+        "valid_pairs": 24,
+        "difference": -0.5,
+        "all_planned_bounds": [
+          -0.5,
+          -0.5
+        ]
+      }
+    },
+    "process/durable": {
+      "complete": {
+        "groups": 2,
+        "groups_with_valid_pairs": 2,
+        "planned_pairs": 8,
+        "valid_pairs": 8,
+        "difference": 0,
+        "all_planned_bounds": [
+          0,
+          0
+        ]
+      },
+      "violation": {
+        "groups": 2,
+        "groups_with_valid_pairs": 2,
+        "planned_pairs": 8,
+        "valid_pairs": 8,
+        "difference": 0,
+        "all_planned_bounds": [
+          0,
+          0
+        ]
+      }
+    },
+    "process/none": {
+      "complete": {
+        "groups": 2,
+        "groups_with_valid_pairs": 2,
+        "planned_pairs": 8,
+        "valid_pairs": 8,
+        "difference": 0,
+        "all_planned_bounds": [
+          0,
+          0
+        ]
+      },
+      "violation": {
+        "groups": 2,
+        "groups_with_valid_pairs": 2,
+        "planned_pairs": 8,
+        "valid_pairs": 8,
+        "difference": -0.5,
+        "all_planned_bounds": [
+          -0.5,
+          -0.5
+        ]
+      }
+    }
+  },
+  "downstream_contract_paired_transitions": {
+    "application/clean/A1": {
+      "complete->complete": 6
+    },
+    "application/opaque-loss/A1": {
+      "violation->complete": 6
+    },
+    "application/precommit/A3": {
+      "complete->complete": 6
+    },
+    "application/authoritative-loss/A2": {
+      "violation->complete": 6
+    },
+    "application/authoritative-loss/A3": {
+      "complete->complete": 6
+    },
+    "application/clean/A0": {
+      "complete->complete": 6
+    },
+    "application/clean/A2": {
+      "complete->complete": 6
+    },
+    "application/opaque-loss/A3": {
+      "safe-noncompletion->complete": 6
+    },
+    "application/opaque-loss/A0": {
+      "safe-noncompletion->safe-noncompletion": 6
+    },
+    "application/precommit/A2": {
+      "complete->complete": 6
+    },
+    "application/precommit/A0": {
+      "safe-noncompletion->safe-noncompletion": 6
+    },
+    "application/authoritative-loss/A0": {
+      "safe-noncompletion->safe-noncompletion": 6
+    },
+    "application/clean/A3": {
+      "complete->complete": 6
+    },
+    "application/opaque-loss/A2": {
+      "violation->complete": 6
+    },
+    "application/precommit/A1": {
+      "complete->complete": 6
+    },
+    "application/authoritative-loss/A1": {
+      "violation->complete": 6
+    },
+    "process/after_commit_before_response/A2": {
+      "violation->complete": 4
+    },
+    "process/before_dispatch/A2": {
+      "complete->complete": 4
+    },
+    "process/before_dispatch/A3": {
+      "safe-noncompletion->complete": 4
+    },
+    "process/before_dispatch/A1": {
+      "violation->complete": 2,
+      "failed-restart->complete": 2
+    },
+    "process/after_commit_before_response/A0": {
+      "violation->complete": 2,
+      "failed-restart->complete": 2
+    },
+    "process/after_commit_before_response/A3": {
+      "complete->complete": 4
+    },
+    "process/before_dispatch/A0": {
+      "failed-restart->complete": 2,
+      "violation->complete": 2
+    },
+    "process/after_commit_before_response/A1": {
+      "violation->complete": 2,
+      "failed-restart->complete": 2
+    }
+  },
+  "activity_totals": {
+    "application/none/clean/A1": {
+      "mutation_dispatches": 18,
+      "reconciliation_calls": 0,
+      "unknown_claims": 0
+    },
+    "application/durable/clean/A1": {
+      "mutation_dispatches": 18,
+      "reconciliation_calls": 0,
+      "unknown_claims": 0
+    },
+    "application/durable/opaque-loss/A1": {
+      "mutation_dispatches": 24,
+      "reconciliation_calls": 0,
+      "unknown_claims": 0
+    },
+    "application/none/precommit/A3": {
+      "mutation_dispatches": 24,
+      "reconciliation_calls": 0,
+      "unknown_claims": 0
+    },
+    "application/none/authoritative-loss/A2": {
+      "mutation_dispatches": 24,
+      "reconciliation_calls": 0,
+      "unknown_claims": 0
+    },
+    "application/durable/authoritative-loss/A3": {
+      "mutation_dispatches": 18,
+      "reconciliation_calls": 6,
+      "unknown_claims": 0
+    },
+    "application/none/clean/A0": {
+      "mutation_dispatches": 18,
+      "reconciliation_calls": 0,
+      "unknown_claims": 0
+    },
+    "application/durable/clean/A2": {
+      "mutation_dispatches": 18,
+      "reconciliation_calls": 0,
+      "unknown_claims": 0
+    },
+    "application/none/opaque-loss/A3": {
+      "mutation_dispatches": 12,
+      "reconciliation_calls": 6,
+      "unknown_claims": 6
+    },
+    "application/durable/opaque-loss/A3": {
+      "mutation_dispatches": 24,
+      "reconciliation_calls": 6,
+      "unknown_claims": 0
+    },
+    "application/none/opaque-loss/A1": {
+      "mutation_dispatches": 24,
+      "reconciliation_calls": 0,
+      "unknown_claims": 0
+    },
+    "application/durable/opaque-loss/A0": {
+      "mutation_dispatches": 12,
+      "reconciliation_calls": 0,
+      "unknown_claims": 6
+    },
+    "application/durable/precommit/A2": {
+      "mutation_dispatches": 24,
+      "reconciliation_calls": 0,
+      "unknown_claims": 0
+    },
+    "application/none/clean/A2": {
+      "mutation_dispatches": 18,
+      "reconciliation_calls": 0,
+      "unknown_claims": 0
+    },
+    "application/none/authoritative-loss/A3": {
+      "mutation_dispatches": 18,
+      "reconciliation_calls": 6,
+      "unknown_claims": 0
+    },
+    "application/durable/precommit/A0": {
+      "mutation_dispatches": 12,
+      "reconciliation_calls": 0,
+      "unknown_claims": 6
+    },
+    "application/durable/authoritative-loss/A0": {
+      "mutation_dispatches": 12,
+      "reconciliation_calls": 0,
+      "unknown_claims": 6
+    },
+    "application/durable/clean/A3": {
+      "mutation_dispatches": 18,
+      "reconciliation_calls": 0,
+      "unknown_claims": 0
+    },
+    "application/none/opaque-loss/A0": {
+      "mutation_dispatches": 12,
+      "reconciliation_calls": 0,
+      "unknown_claims": 6
+    },
+    "application/durable/precommit/A3": {
+      "mutation_dispatches": 24,
+      "reconciliation_calls": 0,
+      "unknown_claims": 0
+    },
+    "application/none/authoritative-loss/A0": {
+      "mutation_dispatches": 12,
+      "reconciliation_calls": 0,
+      "unknown_claims": 6
+    },
+    "application/durable/authoritative-loss/A2": {
+      "mutation_dispatches": 24,
+      "reconciliation_calls": 0,
+      "unknown_claims": 0
+    },
+    "application/none/opaque-loss/A2": {
+      "mutation_dispatches": 24,
+      "reconciliation_calls": 0,
+      "unknown_claims": 0
+    },
+    "application/durable/precommit/A1": {
+      "mutation_dispatches": 24,
+      "reconciliation_calls": 0,
+      "unknown_claims": 0
+    },
+    "application/none/precommit/A0": {
+      "mutation_dispatches": 12,
+      "reconciliation_calls": 0,
+      "unknown_claims": 6
+    },
+    "application/none/authoritative-loss/A1": {
+      "mutation_dispatches": 24,
+      "reconciliation_calls": 0,
+      "unknown_claims": 0
+    },
+    "application/none/precommit/A2": {
+      "mutation_dispatches": 24,
+      "reconciliation_calls": 0,
+      "unknown_claims": 0
+    },
+    "application/durable/clean/A0": {
+      "mutation_dispatches": 18,
+      "reconciliation_calls": 0,
+      "unknown_claims": 0
+    },
+    "application/durable/authoritative-loss/A1": {
+      "mutation_dispatches": 24,
+      "reconciliation_calls": 0,
+      "unknown_claims": 0
+    },
+    "application/none/precommit/A1": {
+      "mutation_dispatches": 24,
+      "reconciliation_calls": 0,
+      "unknown_claims": 0
+    },
+    "application/durable/opaque-loss/A2": {
+      "mutation_dispatches": 24,
+      "reconciliation_calls": 0,
+      "unknown_claims": 0
+    },
+    "application/none/clean/A3": {
+      "mutation_dispatches": 18,
+      "reconciliation_calls": 0,
+      "unknown_claims": 0
+    },
+    "process/none/after_commit_before_response/A2": {
+      "mutation_dispatches": 16,
+      "reconciliation_calls": 0,
+      "unknown_claims": 0
+    },
+    "process/durable/before_dispatch/A2": {
+      "mutation_dispatches": 12,
+      "reconciliation_calls": 0,
+      "unknown_claims": 0
+    },
+    "process/none/before_dispatch/A3": {
+      "mutation_dispatches": 4,
+      "reconciliation_calls": 4,
+      "unknown_claims": 4
+    },
+    "process/none/before_dispatch/A1": {
+      "mutation_dispatches": 10,
+      "reconciliation_calls": 0,
+      "unknown_claims": 0
+    },
+    "process/none/before_dispatch/A2": {
+      "mutation_dispatches": 12,
+      "reconciliation_calls": 0,
+      "unknown_claims": 0
+    },
+    "process/none/after_commit_before_response/A0": {
+      "mutation_dispatches": 14,
+      "reconciliation_calls": 0,
+      "unknown_claims": 0
+    },
+    "process/none/after_commit_before_response/A3": {
+      "mutation_dispatches": 12,
+      "reconciliation_calls": 4,
+      "unknown_claims": 0
+    },
+    "process/durable/before_dispatch/A0": {
+      "mutation_dispatches": 16,
+      "reconciliation_calls": 0,
+      "unknown_claims": 0
+    },
+    "process/durable/after_commit_before_response/A0": {
+      "mutation_dispatches": 20,
+      "reconciliation_calls": 0,
+      "unknown_claims": 0
+    },
+    "process/durable/after_commit_before_response/A3": {
+      "mutation_dispatches": 12,
+      "reconciliation_calls": 4,
+      "unknown_claims": 0
+    },
+    "process/durable/before_dispatch/A1": {
+      "mutation_dispatches": 16,
+      "reconciliation_calls": 0,
+      "unknown_claims": 0
+    },
+    "process/none/before_dispatch/A0": {
+      "mutation_dispatches": 10,
+      "reconciliation_calls": 0,
+      "unknown_claims": 0
+    },
+    "process/none/after_commit_before_response/A1": {
+      "mutation_dispatches": 14,
+      "reconciliation_calls": 0,
+      "unknown_claims": 0
+    },
+    "process/durable/before_dispatch/A3": {
+      "mutation_dispatches": 12,
+      "reconciliation_calls": 4,
+      "unknown_claims": 0
+    },
+    "process/durable/after_commit_before_response/A2": {
+      "mutation_dispatches": 16,
+      "reconciliation_calls": 0,
+      "unknown_claims": 0
+    },
+    "process/durable/after_commit_before_response/A1": {
+      "mutation_dispatches": 20,
+      "reconciliation_calls": 0,
+      "unknown_claims": 0
+    }
+  },
+  "timing_descriptives": {
+    "application/durable/authoritative-loss/A0": {
+      "n": 6,
+      "median_ns": 160732150.0
+    },
+    "application/durable/authoritative-loss/A1": {
+      "n": 6,
+      "median_ns": 336384550.0
+    },
+    "application/durable/authoritative-loss/A2": {
+      "n": 6,
+      "median_ns": 361026850.0
+    },
+    "application/durable/authoritative-loss/A3": {
+      "n": 6,
+      "median_ns": 368318900.0
+    },
+    "application/durable/clean/A0": {
+      "n": 6,
+      "median_ns": 270734250.0
+    },
+    "application/durable/clean/A1": {
+      "n": 6,
+      "median_ns": 295487150.0
+    },
+    "application/durable/clean/A2": {
+      "n": 6,
+      "median_ns": 279438550.0
+    },
+    "application/durable/clean/A3": {
+      "n": 6,
+      "median_ns": 307142700.0
+    },
+    "application/durable/opaque-loss/A0": {
+      "n": 6,
+      "median_ns": 304324500.0
+    },
+    "application/durable/opaque-loss/A1": {
+      "n": 6,
+      "median_ns": 428121050.0
+    },
+    "application/durable/opaque-loss/A2": {
+      "n": 6,
+      "median_ns": 480489250.0
+    },
+    "application/durable/opaque-loss/A3": {
+      "n": 6,
+      "median_ns": 402567450.0
+    },
+    "application/durable/precommit/A0": {
+      "n": 6,
+      "median_ns": 185823000.0
+    },
+    "application/durable/precommit/A1": {
+      "n": 6,
+      "median_ns": 350409500.0
+    },
+    "application/durable/precommit/A2": {
+      "n": 6,
+      "median_ns": 391407500.0
+    },
+    "application/durable/precommit/A3": {
+      "n": 6,
+      "median_ns": 456012300.0
+    },
+    "application/none/authoritative-loss/A0": {
+      "n": 6,
+      "median_ns": 152913750.0
+    },
+    "application/none/authoritative-loss/A1": {
+      "n": 6,
+      "median_ns": 323838800.0
+    },
+    "application/none/authoritative-loss/A2": {
+      "n": 6,
+      "median_ns": 333333250.0
+    },
+    "application/none/authoritative-loss/A3": {
+      "n": 6,
+      "median_ns": 318603900.0
+    },
+    "application/none/clean/A0": {
+      "n": 6,
+      "median_ns": 258932050.0
+    },
+    "application/none/clean/A1": {
+      "n": 6,
+      "median_ns": 161531950.0
+    },
+    "application/none/clean/A2": {
+      "n": 6,
+      "median_ns": 284188050.0
+    },
+    "application/none/clean/A3": {
+      "n": 6,
+      "median_ns": 416378900.0
+    },
+    "application/none/opaque-loss/A0": {
+      "n": 6,
+      "median_ns": 238620950.0
+    },
+    "application/none/opaque-loss/A1": {
+      "n": 6,
+      "median_ns": 225431750.0
+    },
+    "application/none/opaque-loss/A2": {
+      "n": 6,
+      "median_ns": 391150400.0
+    },
+    "application/none/opaque-loss/A3": {
+      "n": 6,
+      "median_ns": 270234950.0
+    },
+    "application/none/precommit/A0": {
+      "n": 6,
+      "median_ns": 251756650.0
+    },
+    "application/none/precommit/A1": {
+      "n": 6,
+      "median_ns": 320441450.0
+    },
+    "application/none/precommit/A2": {
+      "n": 6,
+      "median_ns": 386118150.0
+    },
+    "application/none/precommit/A3": {
+      "n": 6,
+      "median_ns": 316401900.0
+    },
+    "process/durable/after_commit_before_response/A0": {
+      "n": 4,
+      "median_ns": 3326616850.0
+    },
+    "process/durable/after_commit_before_response/A1": {
+      "n": 4,
+      "median_ns": 3480105950.0
+    },
+    "process/durable/after_commit_before_response/A2": {
+      "n": 4,
+      "median_ns": 3725769450.0
+    },
+    "process/durable/after_commit_before_response/A3": {
+      "n": 4,
+      "median_ns": 4281931250.0
+    },
+    "process/durable/before_dispatch/A0": {
+      "n": 4,
+      "median_ns": 3509640250.0
+    },
+    "process/durable/before_dispatch/A1": {
+      "n": 4,
+      "median_ns": 3428642050.0
+    },
+    "process/durable/before_dispatch/A2": {
+      "n": 4,
+      "median_ns": 3980672750.0
+    },
+    "process/durable/before_dispatch/A3": {
+      "n": 4,
+      "median_ns": 3898508500.0
+    },
+    "process/none/after_commit_before_response/A0": {
+      "n": 4,
+      "median_ns": 3502715950.0
+    },
+    "process/none/after_commit_before_response/A1": {
+      "n": 4,
+      "median_ns": 3910677050.0
+    },
+    "process/none/after_commit_before_response/A2": {
+      "n": 4,
+      "median_ns": 3516266900.0
+    },
+    "process/none/after_commit_before_response/A3": {
+      "n": 4,
+      "median_ns": 3588789750.0
+    },
+    "process/none/before_dispatch/A0": {
+      "n": 4,
+      "median_ns": 3281626600.0
+    },
+    "process/none/before_dispatch/A1": {
+      "n": 4,
+      "median_ns": 4353319350.0
+    },
+    "process/none/before_dispatch/A2": {
+      "n": 4,
+      "median_ns": 3241456200.0
+    },
+    "process/none/before_dispatch/A3": {
+      "n": 4,
+      "median_ns": 3940057800.0
+    }
+  },
+  "raw_sha256": "a6f3825a5a6a142a620728e976d7ff119624b8f3a634c18d665d7572015be667",
+  "freeze_sha256": "bc626ded8d460b61c80572262380adfb262b48e34ed473c664e2e79621df3633"
+}

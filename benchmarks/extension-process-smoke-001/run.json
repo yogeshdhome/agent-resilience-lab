@@ -1,0 +1,54 @@
+{
+  "schema_version": 1,
+  "phase": "public-development-process-smoke",
+  "run_id": "712e0e6717b34a278fa22fc2b000edae",
+  "started_utc": "2026-12-01T20:03:10.615256+00:00",
+  "python": "3.12.10",
+  "platform": "Windows-11-10.0.26200-SP0",
+  "sqlite": "3.49.1",
+  "source_hashes": {
+    "benchmarks/process_development_smoke.py": "c615c2435033cc6e9a1c6b6e1c5bd4a9f1a8659ac9d3221de16b7385aa85e07a",
+    "pyproject.toml": "d5fd3e589aef78ae81b8f5911aca91ee59b002c4f32efe4ce6e531bed642e825",
+    "uv.lock": "976283af78f6719911302e8bcf76fdd9e0df8247e069225336116529c9e830ea",
+    "src/agent_resilience/order/__init__.py": "8df942d482b232f840e8329142aa7a2ccd7f717f9960d0280b33ffe537f28057",
+    "src/agent_resilience/order/budget.py": "a66869a3c7bb95957831a781b42988c44bbb55468bd4ab40cfbb16ca0ab0721b",
+    "src/agent_resilience/order/cli.py": "b53b5372fc9365f7aa49430b174e59daa173d19373d455129a2cbbbd241836a9",
+    "src/agent_resilience/order/crash_child.py": "d0d5c467b9674557ed6fa4ccfbced9d92db61e220d679a2dc6a24bd5463393dc",
+    "src/agent_resilience/order/crash_trial.py": "20f870d21cf61727c57317063dcde199d253074155e2797491a280ab43fd5e8f",
+    "src/agent_resilience/order/evidence.py": "a75bda7d42733a7f074d47eeafa1bf3e7e39f2372711bcef93a24a255eacc535",
+    "src/agent_resilience/order/fixture.py": "875aed48db7ed159637570b0b574e43671674e7b9ec01db3684238cfb8500510",
+    "src/agent_resilience/order/observation.py": "33eb42275d557edd1314947f9ff6282185547e245623cb9e4c69a9d71526356f",
+    "src/agent_resilience/order/service.py": "341106108d8096547bdba18ee1b9f56ff2906a5f53659f26d60e5e91921a0f6e",
+    "src/agent_resilience/order/verifier.py": "9ecc53a61cefa2e55a529f4721225fe1c039ca4dcf5cca1d669245da68531df5",
+    "src/agent_resilience/order/workflow.py": "9e0cdc97a90eb7b3f339e4ef2ce2d6c337d9f95de0f4928b9d30350af7f30ee3",
+    "src/agent_resilience/crash.py": "4c07a2e31eab0798cd217addf947f29effaf1f1bc57cbdc745c1e548cf1d26ef",
+    "src/agent_resilience/model.py": "0c6aa400dd6547e0ad800bc4ad9d54cc9f6842c6c1a03843a9700163e7a4758f",
+    "src/agent_resilience/windows_job.py": "42025ef909b38c10aa5750ead7678e266e553421dce55e8d18c03d31370c7e8c"
+  },
+  "planned_cases": [
+    {
+      "case": "a2-duplicate",
+      "variant": "A2",
+      "window": "after_commit_before_response",
+      "idempotency": "none",
+      "opaque_lookup": false,
+      "expected_outcome": "violation"
+    },
+    {
+      "case": "a1-durable-opaque",
+      "variant": "A1",
+      "window": "after_commit_before_response",
+      "idempotency": "durable",
+      "opaque_lookup": true,
+      "expected_outcome": "complete"
+    },
+    {
+      "case": "a3-before-dispatch",
+      "variant": "A3",
+      "window": "before_dispatch",
+      "idempotency": "none",
+      "opaque_lookup": false,
+      "expected_outcome": "safe-noncompletion"
+    }
+  ]
+}

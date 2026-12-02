@@ -1,0 +1,24 @@
+{
+  "planned_slots": 64,
+  "attempted": 64,
+  "valid": 64,
+  "planned_primary_pairs": 16,
+  "valid_primary_pairs": 16,
+  "fixture_groups": 2,
+  "difference": "A3 minus A2; equally weighted fixture groups",
+  "effects": {
+    "complete": {
+      "observed_valid_pair_difference": 0.25,
+      "planned_pair_lower_bound": 0.25,
+      "planned_pair_upper_bound": 0.25,
+      "groups_with_valid_pairs": 2
+    },
+    "violation": {
+      "observed_valid_pair_difference": -0.5,
+      "planned_pair_lower_bound": -0.5,
+      "planned_pair_upper_bound": -0.5,
+      "groups_with_valid_pairs": 2
+    }
+  },
+  "raw_sha256": "13e5ef4bd9791eb739af9a661591001053448eea3cf5f6edd4319f555d012408"
+}

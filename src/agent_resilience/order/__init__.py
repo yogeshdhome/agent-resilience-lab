@@ -1,0 +1,1 @@
+"""Synthetic order fulfillment fixture."""

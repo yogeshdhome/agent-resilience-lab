@@ -1,0 +1,43 @@
+{
+  "planned_slots": 16,
+  "applicable_slots": 16,
+  "inapplicable_slots": 0,
+  "unattempted_applicable": 0,
+  "attempted": 16,
+  "valid": 16,
+  "statuses": {
+    "valid": 16
+  },
+  "planned_primary_pairs": 4,
+  "valid_primary_pairs": 4,
+  "fixture_groups": 1,
+  "difference": "A3 minus A2; equally weighted fixture groups",
+  "effects": {
+    "complete": {
+      "observed_valid_pair_difference": 0.25,
+      "planned_pair_lower_bound": 0.25,
+      "planned_pair_upper_bound": 0.25,
+      "groups_with_valid_pairs": 1
+    },
+    "violation": {
+      "observed_valid_pair_difference": -0.5,
+      "planned_pair_lower_bound": -0.5,
+      "planned_pair_upper_bound": -0.5,
+      "groups_with_valid_pairs": 1
+    }
+  },
+  "group_effects": {
+    "standard-stock": {
+      "complete": 0.25,
+      "violation": -0.5
+    }
+  },
+  "raw_sha256": "b814c856e08cd565d510113595e651e95cf903f832b88fe62be2f2a2dd932b67",
+  "business_outcomes": {
+    "complete": 8,
+    "safe-noncompletion": 4,
+    "violation": 4
+  },
+  "slot_wall_median_ns": 3729722800.0,
+  "slot_wall_max_ns": 5636292700
+}

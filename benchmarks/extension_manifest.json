@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "phase": "proposed-final-development-comparison",
+  "recovery_version": "order-recovery-v2",
+  "order_seed": 32124017,
+  "repetitions": 2,
+  "arms": ["A0", "A1", "A2", "A3"],
+  "contracts": ["none", "durable"],
+  "groups": [
+    {"id": "scarce-stock", "fixture": {"order": {"tenant": "lab-a", "customer": "a", "order": "order-a", "quantity": 2}, "stock": 3}, "process": true},
+    {"id": "protected-allocation", "fixture": {"order": {"tenant": "lab-b", "customer": "b", "order": "order-b", "quantity": 4}, "stock": 7, "protected_stock": 3}, "process": false},
+    {"id": "repeat-reservation-headroom", "fixture": {"order": {"tenant": "lab-c", "customer": "c", "order": "order-c", "quantity": 2}, "stock": 7, "protected_stock": 2}, "process": true}
+  ],
+  "application_profiles": ["clean", "precommit", "authoritative-loss", "opaque-loss"],
+  "process_windows": ["before_dispatch", "after_commit_before_response"],
+  "process_lookup": "authoritative",
+  "limits": {"maximum_active_slots": 1, "application_wall_seconds": 20, "process_planning_seconds": 75, "service_calls_per_worker": 40, "application_mutation_dispatches": 12, "attempt_record_bytes": 2097152},
+  "final_execution_authorized": false
+}

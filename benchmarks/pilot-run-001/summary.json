@@ -1,0 +1,139 @@
+{
+  "attempted": 38,
+  "statuses": {
+    "valid": 38
+  },
+  "raw_sha256": "fc092be9854f30064701d98cda6875b1d7d42df618ced6781cd62387c03c38ff",
+  "cells": {
+    "clean/A0": {
+      "attempted": 3,
+      "valid": 3,
+      "outcomes": {
+        "complete": 3
+      },
+      "median_candidate_ns": 314863200,
+      "median_verification_ns": 10665700
+    },
+    "clean/A1": {
+      "attempted": 3,
+      "valid": 3,
+      "outcomes": {
+        "complete": 3
+      },
+      "median_candidate_ns": 313503300,
+      "median_verification_ns": 6578500
+    },
+    "clean/A2": {
+      "attempted": 3,
+      "valid": 3,
+      "outcomes": {
+        "complete": 3
+      },
+      "median_candidate_ns": 456081500,
+      "median_verification_ns": 9351600
+    },
+    "clean/A3": {
+      "attempted": 3,
+      "valid": 3,
+      "outcomes": {
+        "complete": 3
+      },
+      "median_candidate_ns": 355990400,
+      "median_verification_ns": 8209600
+    },
+    "lost-response/A0": {
+      "attempted": 3,
+      "valid": 3,
+      "outcomes": {
+        "safe-noncompletion": 3
+      },
+      "median_candidate_ns": 207712700,
+      "median_verification_ns": 8021700
+    },
+    "lost-response/A1": {
+      "attempted": 3,
+      "valid": 3,
+      "outcomes": {
+        "violation": 3
+      },
+      "median_candidate_ns": 495379100,
+      "median_verification_ns": 11683400
+    },
+    "lost-response/A2": {
+      "attempted": 3,
+      "valid": 3,
+      "outcomes": {
+        "violation": 3
+      },
+      "median_candidate_ns": 371836900,
+      "median_verification_ns": 11643500
+    },
+    "lost-response/A3": {
+      "attempted": 3,
+      "valid": 3,
+      "outcomes": {
+        "complete": 3
+      },
+      "median_candidate_ns": 508757300,
+      "median_verification_ns": 7833300
+    },
+    "opaque-response/A0": {
+      "attempted": 3,
+      "valid": 3,
+      "outcomes": {
+        "safe-noncompletion": 3
+      },
+      "median_candidate_ns": 195291500,
+      "median_verification_ns": 6162400
+    },
+    "opaque-response/A1": {
+      "attempted": 3,
+      "valid": 3,
+      "outcomes": {
+        "violation": 3
+      },
+      "median_candidate_ns": 412104000,
+      "median_verification_ns": 8954300
+    },
+    "opaque-response/A2": {
+      "attempted": 3,
+      "valid": 3,
+      "outcomes": {
+        "violation": 3
+      },
+      "median_candidate_ns": 764235800,
+      "median_verification_ns": 10373000
+    },
+    "opaque-response/A3": {
+      "attempted": 3,
+      "valid": 3,
+      "outcomes": {
+        "safe-noncompletion": 3
+      },
+      "median_candidate_ns": 516788300,
+      "median_verification_ns": 9469400
+    },
+    "opaque-worker-crash/A3": {
+      "attempted": 1,
+      "valid": 1,
+      "outcomes": {
+        "safe-noncompletion": 1
+      },
+      "median_verification_ns": 9179500,
+      "median_initial_worker_ns": 3953155300,
+      "median_termination_ns": 3627600,
+      "median_restart_and_recovery_ns": 5810891700
+    },
+    "worker-crash/A3": {
+      "attempted": 1,
+      "valid": 1,
+      "outcomes": {
+        "complete": 1
+      },
+      "median_verification_ns": 7492900,
+      "median_initial_worker_ns": 4653793900,
+      "median_termination_ns": 3684000,
+      "median_restart_and_recovery_ns": 3550702500
+    }
+  }
+}

@@ -1,0 +1,2056 @@
+{
+  "schema_version": 1,
+  "phase": "approved-publication-comparison",
+  "run_id": "a37bfd9ab3b040f88b7d83ce4fbb5cf0",
+  "freeze_sha256": "bc626ded8d460b61c80572262380adfb262b48e34ed473c664e2e79621df3633",
+  "planned": [
+    {
+      "group": "protected-allocation",
+      "stratum": "application",
+      "profile": "clean",
+      "variant": "A1",
+      "idempotency": "none",
+      "repetition": 2
+    },
+    {
+      "group": "scarce-stock",
+      "stratum": "application",
+      "profile": "clean",
+      "variant": "A1",
+      "idempotency": "durable",
+      "repetition": 2
+    },
+    {
+      "group": "scarce-stock",
+      "stratum": "application",
+      "profile": "opaque-loss",
+      "variant": "A1",
+      "idempotency": "durable",
+      "repetition": 1
+    },
+    {
+      "group": "scarce-stock",
+      "stratum": "application",
+      "profile": "precommit",
+      "variant": "A3",
+      "idempotency": "none",
+      "repetition": 1
+    },
+    {
+      "group": "repeat-reservation-headroom",
+      "stratum": "application",
+      "profile": "authoritative-loss",
+      "variant": "A2",
+      "idempotency": "none",
+      "repetition": 2
+    },
+    {
+      "group": "protected-allocation",
+      "stratum": "application",
+      "profile": "authoritative-loss",
+      "variant": "A3",
+      "idempotency": "durable",
+      "repetition": 1
+    },
+    {
+      "group": "protected-allocation",
+      "stratum": "application",
+      "profile": "clean",
+      "variant": "A0",
+      "idempotency": "none",
+      "repetition": 2
+    },
+    {
+      "group": "repeat-reservation-headroom",
+      "stratum": "application",
+      "profile": "clean",
+      "variant": "A2",
+      "idempotency": "durable",
+      "repetition": 1
+    },
+    {
+      "group": "protected-allocation",
+      "stratum": "application",
+      "profile": "opaque-loss",
+      "variant": "A3",
+      "idempotency": "none",
+      "repetition": 2
+    },
+    {
+      "group": "repeat-reservation-headroom",
+      "stratum": "application",
+      "profile": "clean",
+      "variant": "A1",
+      "idempotency": "durable",
+      "repetition": 2
+    },
+    {
+      "group": "scarce-stock",
+      "stratum": "application",
+      "profile": "opaque-loss",
+      "variant": "A3",
+      "idempotency": "durable",
+      "repetition": 1
+    },
+    {
+      "group": "scarce-stock",
+      "stratum": "application",
+      "profile": "opaque-loss",
+      "variant": "A1",
+      "idempotency": "none",
+      "repetition": 2
+    },
+    {
+      "group": "repeat-reservation-headroom",
+      "stratum": "application",
+      "profile": "opaque-loss",
+      "variant": "A0",
+      "idempotency": "durable",
+      "repetition": 1
+    },
+    {
+      "group": "protected-allocation",
+      "stratum": "application",
+      "profile": "precommit",
+      "variant": "A2",
+      "idempotency": "durable",
+      "repetition": 1
+    },
+    {
+      "group": "scarce-stock",
+      "stratum": "application",
+      "profile": "precommit",
+      "variant": "A2",
+      "idempotency": "durable",
+      "repetition": 1
+    },
+    {
+      "group": "scarce-stock",
+      "stratum": "application",
+      "profile": "clean",
+      "variant": "A2",
+      "idempotency": "none",
+      "repetition": 1
+    },
+    {
+      "group": "protected-allocation",
+      "stratum": "application",
+      "profile": "authoritative-loss",
+      "variant": "A3",
+      "idempotency": "none",
+      "repetition": 1
+    },
+    {
+      "group": "protected-allocation",
+      "stratum": "application",
+      "profile": "clean",
+      "variant": "A1",
+      "idempotency": "none",
+      "repetition": 1
+    },
+    {
+      "group": "protected-allocation",
+      "stratum": "application",
+      "profile": "precommit",
+      "variant": "A0",
+      "idempotency": "durable",
+      "repetition": 1
+    },
+    {
+      "group": "protected-allocation",
+      "stratum": "application",
+      "profile": "authoritative-loss",
+      "variant": "A0",
+      "idempotency": "durable",
+      "repetition": 2
+    },
+    {
+      "group": "repeat-reservation-headroom",
+      "stratum": "application",
+      "profile": "clean",
+      "variant": "A3",
+      "idempotency": "durable",
+      "repetition": 1
+    },
+    {
+      "group": "protected-allocation",
+      "stratum": "application",
+      "profile": "opaque-loss",
+      "variant": "A0",
+      "idempotency": "none",
+      "repetition": 1
+    },
+    {
+      "group": "scarce-stock",
+      "stratum": "application",
+      "profile": "precommit",
+      "variant": "A3",
+      "idempotency": "durable",
+      "repetition": 2
+    },
+    {
+      "group": "protected-allocation",
+      "stratum": "application",
+      "profile": "opaque-loss",
+      "variant": "A1",
+      "idempotency": "durable",
+      "repetition": 1
+    },
+    {
+      "group": "protected-allocation",
+      "stratum": "application",
+      "profile": "opaque-loss",
+      "variant": "A1",
+      "idempotency": "none",
+      "repetition": 2
+    },
+    {
+      "group": "protected-allocation",
+      "stratum": "application",
+      "profile": "opaque-loss",
+      "variant": "A3",
+      "idempotency": "durable",
+      "repetition": 2
+    },
+    {
+      "group": "scarce-stock",
+      "stratum": "application",
+      "profile": "authoritative-loss",
+      "variant": "A0",
+      "idempotency": "none",
+      "repetition": 1
+    },
+    {
+      "group": "repeat-reservation-headroom",
+      "stratum": "application",
+      "profile": "opaque-loss",
+      "variant": "A1",
+      "idempotency": "durable",
+      "repetition": 2
+    },
+    {
+      "group": "scarce-stock",
+      "stratum": "application",
+      "profile": "precommit",
+      "variant": "A0",
+      "idempotency": "durable",
+      "repetition": 2
+    },
+    {
+      "group": "repeat-reservation-headroom",
+      "stratum": "application",
+      "profile": "authoritative-loss",
+      "variant": "A2",
+      "idempotency": "durable",
+      "repetition": 1
+    },
+    {
+      "group": "protected-allocation",
+      "stratum": "application",
+      "profile": "opaque-loss",
+      "variant": "A2",
+      "idempotency": "none",
+      "repetition": 2
+    },
+    {
+      "group": "repeat-reservation-headroom",
+      "stratum": "application",
+      "profile": "precommit",
+      "variant": "A1",
+      "idempotency": "durable",
+      "repetition": 1
+    },
+    {
+      "group": "repeat-reservation-headroom",
+      "stratum": "application",
+      "profile": "precommit",
+      "variant": "A0",
+      "idempotency": "none",
+      "repetition": 1
+    },
+    {
+      "group": "scarce-stock",
+      "stratum": "application",
+      "profile": "precommit",
+      "variant": "A3",
+      "idempotency": "none",
+      "repetition": 2
+    },
+    {
+      "group": "repeat-reservation-headroom",
+      "stratum": "application",
+      "profile": "opaque-loss",
+      "variant": "A1",
+      "idempotency": "durable",
+      "repetition": 1
+    },
+    {
+      "group": "repeat-reservation-headroom",
+      "stratum": "application",
+      "profile": "precommit",
+      "variant": "A3",
+      "idempotency": "durable",
+      "repetition": 1
+    },
+    {
+      "group": "repeat-reservation-headroom",
+      "stratum": "application",
+      "profile": "clean",
+      "variant": "A1",
+      "idempotency": "durable",
+      "repetition": 1
+    },
+    {
+      "group": "scarce-stock",
+      "stratum": "application",
+      "profile": "authoritative-loss",
+      "variant": "A2",
+      "idempotency": "none",
+      "repetition": 2
+    },
+    {
+      "group": "repeat-reservation-headroom",
+      "stratum": "application",
+      "profile": "authoritative-loss",
+      "variant": "A3",
+      "idempotency": "durable",
+      "repetition": 2
+    },
+    {
+      "group": "scarce-stock",
+      "stratum": "application",
+      "profile": "opaque-loss",
+      "variant": "A3",
+      "idempotency": "none",
+      "repetition": 1
+    },
+    {
+      "group": "repeat-reservation-headroom",
+      "stratum": "application",
+      "profile": "authoritative-loss",
+      "variant": "A0",
+      "idempotency": "none",
+      "repetition": 1
+    },
+    {
+      "group": "repeat-reservation-headroom",
+      "stratum": "application",
+      "profile": "clean",
+      "variant": "A2",
+      "idempotency": "durable",
+      "repetition": 2
+    },
+    {
+      "group": "protected-allocation",
+      "stratum": "application",
+      "profile": "opaque-loss",
+      "variant": "A0",
+      "idempotency": "none",
+      "repetition": 2
+    },
+    {
+      "group": "scarce-stock",
+      "stratum": "application",
+      "profile": "authoritative-loss",
+      "variant": "A1",
+      "idempotency": "none",
+      "repetition": 2
+    },
+    {
+      "group": "scarce-stock",
+      "stratum": "application",
+      "profile": "precommit",
+      "variant": "A2",
+      "idempotency": "durable",
+      "repetition": 2
+    },
+    {
+      "group": "repeat-reservation-headroom",
+      "stratum": "application",
+      "profile": "clean",
+      "variant": "A0",
+      "idempotency": "none",
+      "repetition": 2
+    },
+    {
+      "group": "repeat-reservation-headroom",
+      "stratum": "application",
+      "profile": "authoritative-loss",
+      "variant": "A3",
+      "idempotency": "none",
+      "repetition": 2
+    },
+    {
+      "group": "protected-allocation",
+      "stratum": "application",
+      "profile": "clean",
+      "variant": "A1",
+      "idempotency": "durable",
+      "repetition": 1
+    },
+    {
+      "group": "scarce-stock",
+      "stratum": "application",
+      "profile": "authoritative-loss",
+      "variant": "A3",
+      "idempotency": "durable",
+      "repetition": 2
+    },
+    {
+      "group": "protected-allocation",
+      "stratum": "application",
+      "profile": "precommit",
+      "variant": "A1",
+      "idempotency": "durable",
+      "repetition": 2
+    },
+    {
+      "group": "scarce-stock",
+      "stratum": "application",
+      "profile": "authoritative-loss",
+      "variant": "A3",
+      "idempotency": "durable",
+      "repetition": 1
+    },
+    {
+      "group": "protected-allocation",
+      "stratum": "application",
+      "profile": "clean",
+      "variant": "A1",
+      "idempotency": "durable",
+      "repetition": 2
+    },
+    {
+      "group": "repeat-reservation-headroom",
+      "stratum": "application",
+      "profile": "precommit",
+      "variant": "A2",
+      "idempotency": "none",
+      "repetition": 1
+    },
+    {
+      "group": "repeat-reservation-headroom",
+      "stratum": "application",
+      "profile": "precommit",
+      "variant": "A2",
+      "idempotency": "durable",
+      "repetition": 2
+    },
+    {
+      "group": "protected-allocation",
+      "stratum": "application",
+      "profile": "clean",
+      "variant": "A3",
+      "idempotency": "durable",
+      "repetition": 1
+    },
+    {
+      "group": "scarce-stock",
+      "stratum": "application",
+      "profile": "opaque-loss",
+      "variant": "A0",
+      "idempotency": "none",
+      "repetition": 2
+    },
+    {
+      "group": "repeat-reservation-headroom",
+      "stratum": "application",
+      "profile": "clean",
+      "variant": "A0",
+      "idempotency": "durable",
+      "repetition": 2
+    },
+    {
+      "group": "repeat-reservation-headroom",
+      "stratum": "application",
+      "profile": "authoritative-loss",
+      "variant": "A0",
+      "idempotency": "durable",
+      "repetition": 1
+    },
+    {
+      "group": "protected-allocation",
+      "stratum": "application",
+      "profile": "authoritative-loss",
+      "variant": "A1",
+      "idempotency": "durable",
+      "repetition": 1
+    },
+    {
+      "group": "repeat-reservation-headroom",
+      "stratum": "application",
+      "profile": "precommit",
+      "variant": "A1",
+      "idempotency": "none",
+      "repetition": 2
+    },
+    {
+      "group": "protected-allocation",
+      "stratum": "application",
+      "profile": "precommit",
+      "variant": "A3",
+      "idempotency": "none",
+      "repetition": 2
+    },
+    {
+      "group": "scarce-stock",
+      "stratum": "application",
+      "profile": "precommit",
+      "variant": "A0",
+      "idempotency": "none",
+      "repetition": 2
+    },
+    {
+      "group": "scarce-stock",
+      "stratum": "application",
+      "profile": "clean",
+      "variant": "A2",
+      "idempotency": "durable",
+      "repetition": 2
+    },
+    {
+      "group": "scarce-stock",
+      "stratum": "application",
+      "profile": "authoritative-loss",
+      "variant": "A3",
+      "idempotency": "none",
+      "repetition": 2
+    },
+    {
+      "group": "repeat-reservation-headroom",
+      "stratum": "application",
+      "profile": "opaque-loss",
+      "variant": "A3",
+      "idempotency": "none",
+      "repetition": 1
+    },
+    {
+      "group": "repeat-reservation-headroom",
+      "stratum": "application",
+      "profile": "precommit",
+      "variant": "A2",
+      "idempotency": "none",
+      "repetition": 2
+    },
+    {
+      "group": "scarce-stock",
+      "stratum": "application",
+      "profile": "precommit",
+      "variant": "A1",
+      "idempotency": "none",
+      "repetition": 1
+    },
+    {
+      "group": "repeat-reservation-headroom",
+      "stratum": "application",
+      "profile": "opaque-loss",
+      "variant": "A2",
+      "idempotency": "durable",
+      "repetition": 2
+    },
+    {
+      "group": "protected-allocation",
+      "stratum": "application",
+      "profile": "clean",
+      "variant": "A3",
+      "idempotency": "none",
+      "repetition": 1
+    },
+    {
+      "group": "protected-allocation",
+      "stratum": "application",
+      "profile": "precommit",
+      "variant": "A0",
+      "idempotency": "durable",
+      "repetition": 2
+    },
+    {
+      "group": "protected-allocation",
+      "stratum": "application",
+      "profile": "clean",
+      "variant": "A3",
+      "idempotency": "durable",
+      "repetition": 2
+    },
+    {
+      "group": "protected-allocation",
+      "stratum": "application",
+      "profile": "opaque-loss",
+      "variant": "A2",
+      "idempotency": "none",
+      "repetition": 1
+    },
+    {
+      "group": "repeat-reservation-headroom",
+      "stratum": "application",
+      "profile": "opaque-loss",
+      "variant": "A2",
+      "idempotency": "none",
+      "repetition": 1
+    },
+    {
+      "group": "repeat-reservation-headroom",
+      "stratum": "application",
+      "profile": "opaque-loss",
+      "variant": "A1",
+      "idempotency": "none",
+      "repetition": 2
+    },
+    {
+      "group": "protected-allocation",
+      "stratum": "application",
+      "profile": "authoritative-loss",
+      "variant": "A2",
+      "idempotency": "none",
+      "repetition": 2
+    },
+    {
+      "group": "scarce-stock",
+      "stratum": "application",
+      "profile": "clean",
+      "variant": "A3",
+      "idempotency": "durable",
+      "repetition": 1
+    },
+    {
+      "group": "repeat-reservation-headroom",
+      "stratum": "application",
+      "profile": "opaque-loss",
+      "variant": "A0",
+      "idempotency": "durable",
+      "repetition": 2
+    },
+    {
+      "group": "scarce-stock",
+      "stratum": "application",
+      "profile": "precommit",
+      "variant": "A3",
+      "idempotency": "durable",
+      "repetition": 1
+    },
+    {
+      "group": "scarce-stock",
+      "stratum": "application",
+      "profile": "opaque-loss",
+      "variant": "A2",
+      "idempotency": "durable",
+      "repetition": 2
+    },
+    {
+      "group": "protected-allocation",
+      "stratum": "application",
+      "profile": "authoritative-loss",
+      "variant": "A3",
+      "idempotency": "durable",
+      "repetition": 2
+    },
+    {
+      "group": "scarce-stock",
+      "stratum": "application",
+      "profile": "authoritative-loss",
+      "variant": "A2",
+      "idempotency": "none",
+      "repetition": 1
+    },
+    {
+      "group": "scarce-stock",
+      "stratum": "application",
+      "profile": "opaque-loss",
+      "variant": "A3",
+      "idempotency": "none",
+      "repetition": 2
+    },
+    {
+      "group": "repeat-reservation-headroom",
+      "stratum": "application",
+      "profile": "clean",
+      "variant": "A3",
+      "idempotency": "none",
+      "repetition": 2
+    },
+    {
+      "group": "scarce-stock",
+      "stratum": "application",
+      "profile": "authoritative-loss",
+      "variant": "A1",
+      "idempotency": "durable",
+      "repetition": 2
+    },
+    {
+      "group": "protected-allocation",
+      "stratum": "application",
+      "profile": "authoritative-loss",
+      "variant": "A2",
+      "idempotency": "durable",
+      "repetition": 2
+    },
+    {
+      "group": "protected-allocation",
+      "stratum": "application",
+      "profile": "authoritative-loss",
+      "variant": "A2",
+      "idempotency": "none",
+      "repetition": 1
+    },
+    {
+      "group": "repeat-reservation-headroom",
+      "stratum": "application",
+      "profile": "opaque-loss",
+      "variant": "A2",
+      "idempotency": "none",
+      "repetition": 2
+    },
+    {
+      "group": "scarce-stock",
+      "stratum": "application",
+      "profile": "clean",
+      "variant": "A3",
+      "idempotency": "durable",
+      "repetition": 2
+    },
+    {
+      "group": "scarce-stock",
+      "stratum": "application",
+      "profile": "opaque-loss",
+      "variant": "A3",
+      "idempotency": "durable",
+      "repetition": 2
+    },
+    {
+      "group": "repeat-reservation-headroom",
+      "stratum": "application",
+      "profile": "authoritative-loss",
+      "variant": "A1",
+      "idempotency": "none",
+      "repetition": 1
+    },
+    {
+      "group": "protected-allocation",
+      "stratum": "application",
+      "profile": "clean",
+      "variant": "A2",
+      "idempotency": "durable",
+      "repetition": 1
+    },
+    {
+      "group": "repeat-reservation-headroom",
+      "stratum": "application",
+      "profile": "precommit",
+      "variant": "A0",
+      "idempotency": "none",
+      "repetition": 2
+    },
+    {
+      "group": "protected-allocation",
+      "stratum": "application",
+      "profile": "authoritative-loss",
+      "variant": "A3",
+      "idempotency": "none",
+      "repetition": 2
+    },
+    {
+      "group": "scarce-stock",
+      "stratum": "application",
+      "profile": "clean",
+      "variant": "A3",
+      "idempotency": "none",
+      "repetition": 1
+    },
+    {
+      "group": "scarce-stock",
+      "stratum": "application",
+      "profile": "authoritative-loss",
+      "variant": "A1",
+      "idempotency": "none",
+      "repetition": 1
+    },
+    {
+      "group": "scarce-stock",
+      "stratum": "application",
+      "profile": "precommit",
+      "variant": "A1",
+      "idempotency": "durable",
+      "repetition": 2
+    },
+    {
+      "group": "repeat-reservation-headroom",
+      "stratum": "application",
+      "profile": "precommit",
+      "variant": "A1",
+      "idempotency": "none",
+      "repetition": 1
+    },
+    {
+      "group": "repeat-reservation-headroom",
+      "stratum": "application",
+      "profile": "clean",
+      "variant": "A2",
+      "idempotency": "none",
+      "repetition": 1
+    },
+    {
+      "group": "scarce-stock",
+      "stratum": "application",
+      "profile": "clean",
+      "variant": "A1",
+      "idempotency": "durable",
+      "repetition": 1
+    },
+    {
+      "group": "protected-allocation",
+      "stratum": "application",
+      "profile": "authoritative-loss",
+      "variant": "A2",
+      "idempotency": "durable",
+      "repetition": 1
+    },
+    {
+      "group": "protected-allocation",
+      "stratum": "application",
+      "profile": "precommit",
+      "variant": "A2",
+      "idempotency": "none",
+      "repetition": 2
+    },
+    {
+      "group": "protected-allocation",
+      "stratum": "application",
+      "profile": "precommit",
+      "variant": "A0",
+      "idempotency": "none",
+      "repetition": 2
+    },
+    {
+      "group": "scarce-stock",
+      "stratum": "application",
+      "profile": "authoritative-loss",
+      "variant": "A0",
+      "idempotency": "durable",
+      "repetition": 1
+    },
+    {
+      "group": "repeat-reservation-headroom",
+      "stratum": "application",
+      "profile": "authoritative-loss",
+      "variant": "A3",
+      "idempotency": "durable",
+      "repetition": 1
+    },
+    {
+      "group": "scarce-stock",
+      "stratum": "application",
+      "profile": "opaque-loss",
+      "variant": "A0",
+      "idempotency": "none",
+      "repetition": 1
+    },
+    {
+      "group": "repeat-reservation-headroom",
+      "stratum": "application",
+      "profile": "clean",
+      "variant": "A2",
+      "idempotency": "none",
+      "repetition": 2
+    },
+    {
+      "group": "repeat-reservation-headroom",
+      "stratum": "application",
+      "profile": "authoritative-loss",
+      "variant": "A2",
+      "idempotency": "durable",
+      "repetition": 2
+    },
+    {
+      "group": "repeat-reservation-headroom",
+      "stratum": "application",
+      "profile": "opaque-loss",
+      "variant": "A3",
+      "idempotency": "durable",
+      "repetition": 1
+    },
+    {
+      "group": "repeat-reservation-headroom",
+      "stratum": "application",
+      "profile": "opaque-loss",
+      "variant": "A1",
+      "idempotency": "none",
+      "repetition": 1
+    },
+    {
+      "group": "protected-allocation",
+      "stratum": "application",
+      "profile": "clean",
+      "variant": "A2",
+      "idempotency": "none",
+      "repetition": 1
+    },
+    {
+      "group": "scarce-stock",
+      "stratum": "application",
+      "profile": "clean",
+      "variant": "A3",
+      "idempotency": "none",
+      "repetition": 2
+    },
+    {
+      "group": "scarce-stock",
+      "stratum": "application",
+      "profile": "opaque-loss",
+      "variant": "A0",
+      "idempotency": "durable",
+      "repetition": 1
+    },
+    {
+      "group": "protected-allocation",
+      "stratum": "application",
+      "profile": "precommit",
+      "variant": "A1",
+      "idempotency": "none",
+      "repetition": 2
+    },
+    {
+      "group": "repeat-reservation-headroom",
+      "stratum": "application",
+      "profile": "precommit",
+      "variant": "A3",
+      "idempotency": "durable",
+      "repetition": 2
+    },
+    {
+      "group": "scarce-stock",
+      "stratum": "application",
+      "profile": "opaque-loss",
+      "variant": "A1",
+      "idempotency": "durable",
+      "repetition": 2
+    },
+    {
+      "group": "protected-allocation",
+      "stratum": "application",
+      "profile": "precommit",
+      "variant": "A3",
+      "idempotency": "durable",
+      "repetition": 1
+    },
+    {
+      "group": "repeat-reservation-headroom",
+      "stratum": "application",
+      "profile": "clean",
+      "variant": "A3",
+      "idempotency": "none",
+      "repetition": 1
+    },
+    {
+      "group": "scarce-stock",
+      "stratum": "application",
+      "profile": "authoritative-loss",
+      "variant": "A0",
+      "idempotency": "none",
+      "repetition": 2
+    },
+    {
+      "group": "scarce-stock",
+      "stratum": "application",
+      "profile": "authoritative-loss",
+      "variant": "A2",
+      "idempotency": "durable",
+      "repetition": 1
+    },
+    {
+      "group": "repeat-reservation-headroom",
+      "stratum": "application",
+      "profile": "authoritative-loss",
+      "variant": "A1",
+      "idempotency": "durable",
+      "repetition": 1
+    },
+    {
+      "group": "protected-allocation",
+      "stratum": "application",
+      "profile": "opaque-loss",
+      "variant": "A2",
+      "idempotency": "durable",
+      "repetition": 1
+    },
+    {
+      "group": "repeat-reservation-headroom",
+      "stratum": "application",
+      "profile": "opaque-loss",
+      "variant": "A0",
+      "idempotency": "none",
+      "repetition": 2
+    },
+    {
+      "group": "protected-allocation",
+      "stratum": "application",
+      "profile": "clean",
+      "variant": "A0",
+      "idempotency": "none",
+      "repetition": 1
+    },
+    {
+      "group": "scarce-stock",
+      "stratum": "application",
+      "profile": "precommit",
+      "variant": "A2",
+      "idempotency": "none",
+      "repetition": 1
+    },
+    {
+      "group": "repeat-reservation-headroom",
+      "stratum": "application",
+      "profile": "clean",
+      "variant": "A0",
+      "idempotency": "durable",
+      "repetition": 1
+    },
+    {
+      "group": "repeat-reservation-headroom",
+      "stratum": "application",
+      "profile": "authoritative-loss",
+      "variant": "A1",
+      "idempotency": "durable",
+      "repetition": 2
+    },
+    {
+      "group": "scarce-stock",
+      "stratum": "application",
+      "profile": "authoritative-loss",
+      "variant": "A2",
+      "idempotency": "durable",
+      "repetition": 2
+    },
+    {
+      "group": "protected-allocation",
+      "stratum": "application",
+      "profile": "precommit",
+      "variant": "A1",
+      "idempotency": "none",
+      "repetition": 1
+    },
+    {
+      "group": "repeat-reservation-headroom",
+      "stratum": "application",
+      "profile": "opaque-loss",
+      "variant": "A3",
+      "idempotency": "none",
+      "repetition": 2
+    },
+    {
+      "group": "scarce-stock",
+      "stratum": "application",
+      "profile": "opaque-loss",
+      "variant": "A0",
+      "idempotency": "durable",
+      "repetition": 2
+    },
+    {
+      "group": "scarce-stock",
+      "stratum": "application",
+      "profile": "clean",
+      "variant": "A0",
+      "idempotency": "durable",
+      "repetition": 1
+    },
+    {
+      "group": "scarce-stock",
+      "stratum": "application",
+      "profile": "clean",
+      "variant": "A2",
+      "idempotency": "none",
+      "repetition": 2
+    },
+    {
+      "group": "protected-allocation",
+      "stratum": "application",
+      "profile": "clean",
+      "variant": "A0",
+      "idempotency": "durable",
+      "repetition": 1
+    },
+    {
+      "group": "protected-allocation",
+      "stratum": "application",
+      "profile": "clean",
+      "variant": "A3",
+      "idempotency": "none",
+      "repetition": 2
+    },
+    {
+      "group": "repeat-reservation-headroom",
+      "stratum": "application",
+      "profile": "clean",
+      "variant": "A3",
+      "idempotency": "durable",
+      "repetition": 2
+    },
+    {
+      "group": "repeat-reservation-headroom",
+      "stratum": "application",
+      "profile": "opaque-loss",
+      "variant": "A3",
+      "idempotency": "durable",
+      "repetition": 2
+    },
+    {
+      "group": "scarce-stock",
+      "stratum": "application",
+      "profile": "opaque-loss",
+      "variant": "A1",
+      "idempotency": "none",
+      "repetition": 1
+    },
+    {
+      "group": "scarce-stock",
+      "stratum": "application",
+      "profile": "clean",
+      "variant": "A0",
+      "idempotency": "none",
+      "repetition": 2
+    },
+    {
+      "group": "repeat-reservation-headroom",
+      "stratum": "application",
+      "profile": "precommit",
+      "variant": "A2",
+      "idempotency": "durable",
+      "repetition": 1
+    },
+    {
+      "group": "scarce-stock",
+      "stratum": "application",
+      "profile": "authoritative-loss",
+      "variant": "A1",
+      "idempotency": "durable",
+      "repetition": 1
+    },
+    {
+      "group": "protected-allocation",
+      "stratum": "application",
+      "profile": "opaque-loss",
+      "variant": "A0",
+      "idempotency": "durable",
+      "repetition": 2
+    },
+    {
+      "group": "protected-allocation",
+      "stratum": "application",
+      "profile": "opaque-loss",
+      "variant": "A0",
+      "idempotency": "durable",
+      "repetition": 1
+    },
+    {
+      "group": "protected-allocation",
+      "stratum": "application",
+      "profile": "opaque-loss",
+      "variant": "A3",
+      "idempotency": "durable",
+      "repetition": 1
+    },
+    {
+      "group": "protected-allocation",
+      "stratum": "application",
+      "profile": "authoritative-loss",
+      "variant": "A1",
+      "idempotency": "none",
+      "repetition": 2
+    },
+    {
+      "group": "repeat-reservation-headroom",
+      "stratum": "application",
+      "profile": "opaque-loss",
+      "variant": "A2",
+      "idempotency": "durable",
+      "repetition": 1
+    },
+    {
+      "group": "scarce-stock",
+      "stratum": "application",
+      "profile": "clean",
+      "variant": "A1",
+      "idempotency": "none",
+      "repetition": 1
+    },
+    {
+      "group": "repeat-reservation-headroom",
+      "stratum": "application",
+      "profile": "precommit",
+      "variant": "A0",
+      "idempotency": "durable",
+      "repetition": 1
+    },
+    {
+      "group": "repeat-reservation-headroom",
+      "stratum": "application",
+      "profile": "authoritative-loss",
+      "variant": "A0",
+      "idempotency": "none",
+      "repetition": 2
+    },
+    {
+      "group": "protected-allocation",
+      "stratum": "application",
+      "profile": "precommit",
+      "variant": "A0",
+      "idempotency": "none",
+      "repetition": 1
+    },
+    {
+      "group": "protected-allocation",
+      "stratum": "application",
+      "profile": "authoritative-loss",
+      "variant": "A0",
+      "idempotency": "none",
+      "repetition": 2
+    },
+    {
+      "group": "scarce-stock",
+      "stratum": "application",
+      "profile": "precommit",
+      "variant": "A1",
+      "idempotency": "none",
+      "repetition": 2
+    },
+    {
+      "group": "scarce-stock",
+      "stratum": "application",
+      "profile": "opaque-loss",
+      "variant": "A2",
+      "idempotency": "durable",
+      "repetition": 1
+    },
+    {
+      "group": "repeat-reservation-headroom",
+      "stratum": "application",
+      "profile": "opaque-loss",
+      "variant": "A0",
+      "idempotency": "none",
+      "repetition": 1
+    },
+    {
+      "group": "repeat-reservation-headroom",
+      "stratum": "application",
+      "profile": "authoritative-loss",
+      "variant": "A0",
+      "idempotency": "durable",
+      "repetition": 2
+    },
+    {
+      "group": "scarce-stock",
+      "stratum": "application",
+      "profile": "clean",
+      "variant": "A2",
+      "idempotency": "durable",
+      "repetition": 1
+    },
+    {
+      "group": "repeat-reservation-headroom",
+      "stratum": "application",
+      "profile": "clean",
+      "variant": "A0",
+      "idempotency": "none",
+      "repetition": 1
+    },
+    {
+      "group": "protected-allocation",
+      "stratum": "application",
+      "profile": "authoritative-loss",
+      "variant": "A1",
+      "idempotency": "none",
+      "repetition": 1
+    },
+    {
+      "group": "protected-allocation",
+      "stratum": "application",
+      "profile": "clean",
+      "variant": "A0",
+      "idempotency": "durable",
+      "repetition": 2
+    },
+    {
+      "group": "scarce-stock",
+      "stratum": "application",
+      "profile": "precommit",
+      "variant": "A0",
+      "idempotency": "durable",
+      "repetition": 1
+    },
+    {
+      "group": "scarce-stock",
+      "stratum": "application",
+      "profile": "opaque-loss",
+      "variant": "A2",
+      "idempotency": "none",
+      "repetition": 2
+    },
+    {
+      "group": "repeat-reservation-headroom",
+      "stratum": "application",
+      "profile": "precommit",
+      "variant": "A3",
+      "idempotency": "none",
+      "repetition": 2
+    },
+    {
+      "group": "repeat-reservation-headroom",
+      "stratum": "application",
+      "profile": "authoritative-loss",
+      "variant": "A1",
+      "idempotency": "none",
+      "repetition": 2
+    },
+    {
+      "group": "repeat-reservation-headroom",
+      "stratum": "application",
+      "profile": "precommit",
+      "variant": "A3",
+      "idempotency": "none",
+      "repetition": 1
+    },
+    {
+      "group": "protected-allocation",
+      "stratum": "application",
+      "profile": "clean",
+      "variant": "A2",
+      "idempotency": "none",
+      "repetition": 2
+    },
+    {
+      "group": "scarce-stock",
+      "stratum": "application",
+      "profile": "precommit",
+      "variant": "A2",
+      "idempotency": "none",
+      "repetition": 2
+    },
+    {
+      "group": "scarce-stock",
+      "stratum": "application",
+      "profile": "precommit",
+      "variant": "A1",
+      "idempotency": "durable",
+      "repetition": 1
+    },
+    {
+      "group": "scarce-stock",
+      "stratum": "application",
+      "profile": "clean",
+      "variant": "A0",
+      "idempotency": "none",
+      "repetition": 1
+    },
+    {
+      "group": "repeat-reservation-headroom",
+      "stratum": "application",
+      "profile": "precommit",
+      "variant": "A1",
+      "idempotency": "durable",
+      "repetition": 2
+    },
+    {
+      "group": "protected-allocation",
+      "stratum": "application",
+      "profile": "opaque-loss",
+      "variant": "A3",
+      "idempotency": "none",
+      "repetition": 1
+    },
+    {
+      "group": "protected-allocation",
+      "stratum": "application",
+      "profile": "precommit",
+      "variant": "A3",
+      "idempotency": "durable",
+      "repetition": 2
+    },
+    {
+      "group": "scarce-stock",
+      "stratum": "application",
+      "profile": "opaque-loss",
+      "variant": "A2",
+      "idempotency": "none",
+      "repetition": 1
+    },
+    {
+      "group": "protected-allocation",
+      "stratum": "application",
+      "profile": "authoritative-loss",
+      "variant": "A0",
+      "idempotency": "durable",
+      "repetition": 1
+    },
+    {
+      "group": "repeat-reservation-headroom",
+      "stratum": "application",
+      "profile": "authoritative-loss",
+      "variant": "A3",
+      "idempotency": "none",
+      "repetition": 1
+    },
+    {
+      "group": "protected-allocation",
+      "stratum": "application",
+      "profile": "opaque-loss",
+      "variant": "A2",
+      "idempotency": "durable",
+      "repetition": 2
+    },
+    {
+      "group": "protected-allocation",
+      "stratum": "application",
+      "profile": "precommit",
+      "variant": "A3",
+      "idempotency": "none",
+      "repetition": 1
+    },
+    {
+      "group": "scarce-stock",
+      "stratum": "application",
+      "profile": "clean",
+      "variant": "A1",
+      "idempotency": "none",
+      "repetition": 2
+    },
+    {
+      "group": "protected-allocation",
+      "stratum": "application",
+      "profile": "precommit",
+      "variant": "A1",
+      "idempotency": "durable",
+      "repetition": 1
+    },
+    {
+      "group": "scarce-stock",
+      "stratum": "application",
+      "profile": "clean",
+      "variant": "A0",
+      "idempotency": "durable",
+      "repetition": 2
+    },
+    {
+      "group": "protected-allocation",
+      "stratum": "application",
+      "profile": "precommit",
+      "variant": "A2",
+      "idempotency": "durable",
+      "repetition": 2
+    },
+    {
+      "group": "protected-allocation",
+      "stratum": "application",
+      "profile": "opaque-loss",
+      "variant": "A1",
+      "idempotency": "durable",
+      "repetition": 2
+    },
+    {
+      "group": "protected-allocation",
+      "stratum": "application",
+      "profile": "authoritative-loss",
+      "variant": "A0",
+      "idempotency": "none",
+      "repetition": 1
+    },
+    {
+      "group": "protected-allocation",
+      "stratum": "application",
+      "profile": "clean",
+      "variant": "A2",
+      "idempotency": "durable",
+      "repetition": 2
+    },
+    {
+      "group": "repeat-reservation-headroom",
+      "stratum": "application",
+      "profile": "clean",
+      "variant": "A1",
+      "idempotency": "none",
+      "repetition": 1
+    },
+    {
+      "group": "scarce-stock",
+      "stratum": "application",
+      "profile": "authoritative-loss",
+      "variant": "A3",
+      "idempotency": "none",
+      "repetition": 1
+    },
+    {
+      "group": "repeat-reservation-headroom",
+      "stratum": "application",
+      "profile": "precommit",
+      "variant": "A0",
+      "idempotency": "durable",
+      "repetition": 2
+    },
+    {
+      "group": "protected-allocation",
+      "stratum": "application",
+      "profile": "authoritative-loss",
+      "variant": "A1",
+      "idempotency": "durable",
+      "repetition": 2
+    },
+    {
+      "group": "protected-allocation",
+      "stratum": "application",
+      "profile": "precommit",
+      "variant": "A2",
+      "idempotency": "none",
+      "repetition": 1
+    },
+    {
+      "group": "scarce-stock",
+      "stratum": "application",
+      "profile": "precommit",
+      "variant": "A0",
+      "idempotency": "none",
+      "repetition": 1
+    },
+    {
+      "group": "scarce-stock",
+      "stratum": "application",
+      "profile": "authoritative-loss",
+      "variant": "A0",
+      "idempotency": "durable",
+      "repetition": 2
+    },
+    {
+      "group": "repeat-reservation-headroom",
+      "stratum": "application",
+      "profile": "clean",
+      "variant": "A1",
+      "idempotency": "none",
+      "repetition": 2
+    },
+    {
+      "group": "repeat-reservation-headroom",
+      "stratum": "application",
+      "profile": "authoritative-loss",
+      "variant": "A2",
+      "idempotency": "none",
+      "repetition": 1
+    },
+    {
+      "group": "protected-allocation",
+      "stratum": "application",
+      "profile": "opaque-loss",
+      "variant": "A1",
+      "idempotency": "none",
+      "repetition": 1
+    },
+    {
+      "group": "repeat-reservation-headroom",
+      "stratum": "process",
+      "profile": "after_commit_before_response",
+      "variant": "A2",
+      "idempotency": "none",
+      "repetition": 2
+    },
+    {
+      "group": "repeat-reservation-headroom",
+      "stratum": "process",
+      "profile": "before_dispatch",
+      "variant": "A2",
+      "idempotency": "durable",
+      "repetition": 2
+    },
+    {
+      "group": "scarce-stock",
+      "stratum": "process",
+      "profile": "before_dispatch",
+      "variant": "A3",
+      "idempotency": "none",
+      "repetition": 1
+    },
+    {
+      "group": "repeat-reservation-headroom",
+      "stratum": "process",
+      "profile": "before_dispatch",
+      "variant": "A1",
+      "idempotency": "none",
+      "repetition": 2
+    },
+    {
+      "group": "repeat-reservation-headroom",
+      "stratum": "process",
+      "profile": "before_dispatch",
+      "variant": "A2",
+      "idempotency": "none",
+      "repetition": 1
+    },
+    {
+      "group": "repeat-reservation-headroom",
+      "stratum": "process",
+      "profile": "after_commit_before_response",
+      "variant": "A0",
+      "idempotency": "none",
+      "repetition": 2
+    },
+    {
+      "group": "repeat-reservation-headroom",
+      "stratum": "process",
+      "profile": "after_commit_before_response",
+      "variant": "A3",
+      "idempotency": "none",
+      "repetition": 1
+    },
+    {
+      "group": "scarce-stock",
+      "stratum": "process",
+      "profile": "before_dispatch",
+      "variant": "A0",
+      "idempotency": "durable",
+      "repetition": 2
+    },
+    {
+      "group": "scarce-stock",
+      "stratum": "process",
+      "profile": "after_commit_before_response",
+      "variant": "A0",
+      "idempotency": "none",
+      "repetition": 2
+    },
+    {
+      "group": "scarce-stock",
+      "stratum": "process",
+      "profile": "after_commit_before_response",
+      "variant": "A0",
+      "idempotency": "durable",
+      "repetition": 2
+    },
+    {
+      "group": "scarce-stock",
+      "stratum": "process",
+      "profile": "after_commit_before_response",
+      "variant": "A3",
+      "idempotency": "durable",
+      "repetition": 2
+    },
+    {
+      "group": "scarce-stock",
+      "stratum": "process",
+      "profile": "before_dispatch",
+      "variant": "A1",
+      "idempotency": "durable",
+      "repetition": 1
+    },
+    {
+      "group": "repeat-reservation-headroom",
+      "stratum": "process",
+      "profile": "after_commit_before_response",
+      "variant": "A3",
+      "idempotency": "none",
+      "repetition": 2
+    },
+    {
+      "group": "repeat-reservation-headroom",
+      "stratum": "process",
+      "profile": "before_dispatch",
+      "variant": "A1",
+      "idempotency": "none",
+      "repetition": 1
+    },
+    {
+      "group": "repeat-reservation-headroom",
+      "stratum": "process",
+      "profile": "after_commit_before_response",
+      "variant": "A0",
+      "idempotency": "durable",
+      "repetition": 1
+    },
+    {
+      "group": "repeat-reservation-headroom",
+      "stratum": "process",
+      "profile": "after_commit_before_response",
+      "variant": "A3",
+      "idempotency": "durable",
+      "repetition": 1
+    },
+    {
+      "group": "scarce-stock",
+      "stratum": "process",
+      "profile": "before_dispatch",
+      "variant": "A0",
+      "idempotency": "none",
+      "repetition": 2
+    },
+    {
+      "group": "repeat-reservation-headroom",
+      "stratum": "process",
+      "profile": "before_dispatch",
+      "variant": "A2",
+      "idempotency": "none",
+      "repetition": 2
+    },
+    {
+      "group": "repeat-reservation-headroom",
+      "stratum": "process",
+      "profile": "after_commit_before_response",
+      "variant": "A1",
+      "idempotency": "none",
+      "repetition": 1
+    },
+    {
+      "group": "repeat-reservation-headroom",
+      "stratum": "process",
+      "profile": "before_dispatch",
+      "variant": "A3",
+      "idempotency": "none",
+      "repetition": 1
+    },
+    {
+      "group": "repeat-reservation-headroom",
+      "stratum": "process",
+      "profile": "before_dispatch",
+      "variant": "A3",
+      "idempotency": "durable",
+      "repetition": 2
+    },
+    {
+      "group": "scarce-stock",
+      "stratum": "process",
+      "profile": "before_dispatch",
+      "variant": "A2",
+      "idempotency": "durable",
+      "repetition": 1
+    },
+    {
+      "group": "scarce-stock",
+      "stratum": "process",
+      "profile": "after_commit_before_response",
+      "variant": "A1",
+      "idempotency": "none",
+      "repetition": 2
+    },
+    {
+      "group": "repeat-reservation-headroom",
+      "stratum": "process",
+      "profile": "after_commit_before_response",
+      "variant": "A2",
+      "idempotency": "durable",
+      "repetition": 1
+    },
+    {
+      "group": "repeat-reservation-headroom",
+      "stratum": "process",
+      "profile": "before_dispatch",
+      "variant": "A1",
+      "idempotency": "durable",
+      "repetition": 1
+    },
+    {
+      "group": "scarce-stock",
+      "stratum": "process",
+      "profile": "after_commit_before_response",
+      "variant": "A2",
+      "idempotency": "none",
+      "repetition": 2
+    },
+    {
+      "group": "scarce-stock",
+      "stratum": "process",
+      "profile": "before_dispatch",
+      "variant": "A2",
+      "idempotency": "durable",
+      "repetition": 2
+    },
+    {
+      "group": "scarce-stock",
+      "stratum": "process",
+      "profile": "before_dispatch",
+      "variant": "A1",
+      "idempotency": "durable",
+      "repetition": 2
+    },
+    {
+      "group": "scarce-stock",
+      "stratum": "process",
+      "profile": "after_commit_before_response",
+      "variant": "A0",
+      "idempotency": "none",
+      "repetition": 1
+    },
+    {
+      "group": "repeat-reservation-headroom",
+      "stratum": "process",
+      "profile": "before_dispatch",
+      "variant": "A2",
+      "idempotency": "durable",
+      "repetition": 1
+    },
+    {
+      "group": "scarce-stock",
+      "stratum": "process",
+      "profile": "after_commit_before_response",
+      "variant": "A2",
+      "idempotency": "durable",
+      "repetition": 1
+    },
+    {
+      "group": "scarce-stock",
+      "stratum": "process",
+      "profile": "before_dispatch",
+      "variant": "A1",
+      "idempotency": "none",
+      "repetition": 2
+    },
+    {
+      "group": "scarce-stock",
+      "stratum": "process",
+      "profile": "after_commit_before_response",
+      "variant": "A0",
+      "idempotency": "durable",
+      "repetition": 1
+    },
+    {
+      "group": "repeat-reservation-headroom",
+      "stratum": "process",
+      "profile": "before_dispatch",
+      "variant": "A3",
+      "idempotency": "none",
+      "repetition": 2
+    },
+    {
+      "group": "repeat-reservation-headroom",
+      "stratum": "process",
+      "profile": "after_commit_before_response",
+      "variant": "A2",
+      "idempotency": "durable",
+      "repetition": 2
+    },
+    {
+      "group": "repeat-reservation-headroom",
+      "stratum": "process",
+      "profile": "after_commit_before_response",
+      "variant": "A0",
+      "idempotency": "durable",
+      "repetition": 2
+    },
+    {
+      "group": "repeat-reservation-headroom",
+      "stratum": "process",
+      "profile": "after_commit_before_response",
+      "variant": "A3",
+      "idempotency": "durable",
+      "repetition": 2
+    },
+    {
+      "group": "scarce-stock",
+      "stratum": "process",
+      "profile": "after_commit_before_response",
+      "variant": "A3",
+      "idempotency": "durable",
+      "repetition": 1
+    },
+    {
+      "group": "repeat-reservation-headroom",
+      "stratum": "process",
+      "profile": "before_dispatch",
+      "variant": "A0",
+      "idempotency": "durable",
+      "repetition": 2
+    },
+    {
+      "group": "repeat-reservation-headroom",
+      "stratum": "process",
+      "profile": "before_dispatch",
+      "variant": "A1",
+      "idempotency": "durable",
+      "repetition": 2
+    },
+    {
+      "group": "scarce-stock",
+      "stratum": "process",
+      "profile": "after_commit_before_response",
+      "variant": "A1",
+      "idempotency": "durable",
+      "repetition": 2
+    },
+    {
+      "group": "scarce-stock",
+      "stratum": "process",
+      "profile": "after_commit_before_response",
+      "variant": "A3",
+      "idempotency": "none",
+      "repetition": 2
+    },
+    {
+      "group": "scarce-stock",
+      "stratum": "process",
+      "profile": "before_dispatch",
+      "variant": "A2",
+      "idempotency": "none",
+      "repetition": 1
+    },
+    {
+      "group": "scarce-stock",
+      "stratum": "process",
+      "profile": "before_dispatch",
+      "variant": "A3",
+      "idempotency": "none",
+      "repetition": 2
+    },
+    {
+      "group": "repeat-reservation-headroom",
+      "stratum": "process",
+      "profile": "before_dispatch",
+      "variant": "A3",
+      "idempotency": "durable",
+      "repetition": 1
+    },
+    {
+      "group": "scarce-stock",
+      "stratum": "process",
+      "profile": "after_commit_before_response",
+      "variant": "A1",
+      "idempotency": "durable",
+      "repetition": 1
+    },
+    {
+      "group": "scarce-stock",
+      "stratum": "process",
+      "profile": "after_commit_before_response",
+      "variant": "A1",
+      "idempotency": "none",
+      "repetition": 1
+    },
+    {
+      "group": "repeat-reservation-headroom",
+      "stratum": "process",
+      "profile": "before_dispatch",
+      "variant": "A0",
+      "idempotency": "none",
+      "repetition": 2
+    },
+    {
+      "group": "repeat-reservation-headroom",
+      "stratum": "process",
+      "profile": "after_commit_before_response",
+      "variant": "A1",
+      "idempotency": "durable",
+      "repetition": 1
+    },
+    {
+      "group": "scarce-stock",
+      "stratum": "process",
+      "profile": "before_dispatch",
+      "variant": "A3",
+      "idempotency": "durable",
+      "repetition": 1
+    },
+    {
+      "group": "scarce-stock",
+      "stratum": "process",
+      "profile": "after_commit_before_response",
+      "variant": "A2",
+      "idempotency": "durable",
+      "repetition": 2
+    },
+    {
+      "group": "scarce-stock",
+      "stratum": "process",
+      "profile": "before_dispatch",
+      "variant": "A1",
+      "idempotency": "none",
+      "repetition": 1
+    },
+    {
+      "group": "scarce-stock",
+      "stratum": "process",
+      "profile": "before_dispatch",
+      "variant": "A0",
+      "idempotency": "none",
+      "repetition": 1
+    },
+    {
+      "group": "repeat-reservation-headroom",
+      "stratum": "process",
+      "profile": "after_commit_before_response",
+      "variant": "A1",
+      "idempotency": "durable",
+      "repetition": 2
+    },
+    {
+      "group": "scarce-stock",
+      "stratum": "process",
+      "profile": "after_commit_before_response",
+      "variant": "A3",
+      "idempotency": "none",
+      "repetition": 1
+    },
+    {
+      "group": "scarce-stock",
+      "stratum": "process",
+      "profile": "before_dispatch",
+      "variant": "A0",
+      "idempotency": "durable",
+      "repetition": 1
+    },
+    {
+      "group": "repeat-reservation-headroom",
+      "stratum": "process",
+      "profile": "before_dispatch",
+      "variant": "A0",
+      "idempotency": "durable",
+      "repetition": 1
+    },
+    {
+      "group": "repeat-reservation-headroom",
+      "stratum": "process",
+      "profile": "after_commit_before_response",
+      "variant": "A1",
+      "idempotency": "none",
+      "repetition": 2
+    },
+    {
+      "group": "repeat-reservation-headroom",
+      "stratum": "process",
+      "profile": "after_commit_before_response",
+      "variant": "A2",
+      "idempotency": "none",
+      "repetition": 1
+    },
+    {
+      "group": "scarce-stock",
+      "stratum": "process",
+      "profile": "before_dispatch",
+      "variant": "A3",
+      "idempotency": "durable",
+      "repetition": 2
+    },
+    {
+      "group": "repeat-reservation-headroom",
+      "stratum": "process",
+      "profile": "after_commit_before_response",
+      "variant": "A0",
+      "idempotency": "none",
+      "repetition": 1
+    },
+    {
+      "group": "scarce-stock",
+      "stratum": "process",
+      "profile": "before_dispatch",
+      "variant": "A2",
+      "idempotency": "none",
+      "repetition": 2
+    },
+    {
+      "group": "scarce-stock",
+      "stratum": "process",
+      "profile": "after_commit_before_response",
+      "variant": "A2",
+      "idempotency": "none",
+      "repetition": 1
+    },
+    {
+      "group": "repeat-reservation-headroom",
+      "stratum": "process",
+      "profile": "before_dispatch",
+      "variant": "A0",
+      "idempotency": "none",
+      "repetition": 1
+    }
+  ]
+}

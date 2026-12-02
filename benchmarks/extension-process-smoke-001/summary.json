@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "run_id": "712e0e6717b34a278fa22fc2b000edae",
+  "planned": 3,
+  "attempted": 3,
+  "outcomes": {
+    "violation": 1,
+    "complete": 1,
+    "safe-noncompletion": 1
+  },
+  "unexpected_outcomes": 0,
+  "source_drift_during_run": [],
+  "raw_sha256": "86f0070df93b6dda63c279a51ae5fc56287f619da7da310708599d0ad0c87b20"
+}

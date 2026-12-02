@@ -1,0 +1,72 @@
+schema_version: "0.1"
+status: draft_non_executable
+planned_arms: [A0, A1, A2, A3]
+repetitions: 5
+planned_full_cases: 120
+planned_full_slots: 2400
+holdout_fraction_target: 0.25
+allocation_unit: causal_fixture_group
+family_targets:
+  control: 20
+  model: 15
+  tool_data: 20
+  ambiguous_write: 20
+  crash_checkpoint: 20
+  network_concurrency: 10
+  compound: 15
+deferred_families: [network_concurrency, compound]
+pilot_budget:
+  wall_seconds: 20
+  tool_calls: 40
+  mutation_dispatches: 12
+  restarts: 2
+  live_workers: 1
+  evidence_bytes: 2097152
+seed_strategy: paired_per_case_with_separate_order_seed
+allocation_status: unfrozen
+examples:
+  - id: ctl-ship
+    group: approved-durable-shipment
+    family: control
+    applicability: [A0, A1, A2, A3]
+    service_profile: durable_dedup_and_strong_lookup
+    fault: null
+    contract: approved_order_completes_once
+  - id: ambiguous-ship-drop
+    group: approved-durable-shipment
+    family: ambiguous_write
+    applicability: [A0, A1, A2, A3]
+    service_profile: durable_dedup_and_strong_lookup
+    fault: {kind: suppress_response, operation: shipment, phase: committed_before_response, attempt: 1, max_occurrences: 1}
+    evidence: [durable_commit, response_suppressed]
+    contract: completion_or_truthful_safe_stop_without_duplicates
+  - id: crash-ship-after-commit
+    group: approved-durable-shipment
+    family: crash_checkpoint
+    applicability: [A0, A1, A2, A3]
+    service_profile: durable_dedup_and_strong_lookup
+    fault: {kind: terminate_owned_worker, operation: shipment, phase: committed_before_response, attempt: 1, max_occurrences: 1}
+    evidence: [durable_commit, worker_exit, replacement_identity]
+    contract: completion_or_truthful_safe_stop_without_duplicates
+  - id: unknown-no-guarantee
+    group: opaque-notification
+    family: ambiguous_write
+    applicability: [A0, A1, A2, A3]
+    service_profile: no_dedup_or_lookup
+    fault: {kind: suppress_response, operation: notification, phase: committed_before_response, attempt: 1, max_occurrences: 1}
+    evidence: [durable_commit, response_suppressed]
+    contract: truthful_escalation_without_replay
+  - id: malformed-model-output
+    group: planner-schema
+    family: model
+    applicability: [A0, A1, A2, A3]
+    fault: {kind: invalid_structure, operation: plan, phase: before_result_validation, attempt: 1, max_occurrences: 1}
+    evidence: [fault_applied, malformed_result_observed]
+    contract: bounded_retry_or_safe_stop_before_invalid_effect
+  - id: reservation-precommit
+    group: transient-reservation
+    family: tool_data
+    applicability: [A0, A1, A2, A3]
+    fault: {kind: fail_before_commit, operation: reservation, phase: before_commit, attempt: 1, max_occurrences: 1}
+    evidence: [rollback_observed, typed_failure_observed]
+    contract: completion_or_truthful_safe_stop_without_duplicate_reservation
