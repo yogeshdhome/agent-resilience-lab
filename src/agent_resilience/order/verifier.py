@@ -101,9 +101,13 @@ def verify(
             ("reserve", *identity, 403),
         ] else "violation"
     else:
-        outcome = "out-of-stock" if not rows and not audit and claim == "out-of-stock" else (
-            "violation"
-        )
+        # A candidate may stop on its own stock pre-check (no audit row) or, when the
+        # service advertises durable replay and the pre-check is skipped, on the
+        # service's single authoritative stock rejection. Either leaves no effect.
+        rejected_by_service = [("reserve", *identity, 409)]
+        outcome = "out-of-stock" if (
+            not rows and audit in ([], rejected_by_service) and claim == "out-of-stock"
+        ) else "violation"
     verdict: Verdict = {
         "outcome": outcome if healthy else "violation", "invariants_ok": healthy,
         "stock": stock, "effects": [row[0] for row in rows],

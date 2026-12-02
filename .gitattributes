@@ -1,0 +1,4 @@
+# Benchmark evidence, frozen sources and their SHA-256 digests are byte-exact.
+# Disable all end-of-line conversion so every checkout (including Git for
+# Windows with core.autocrlf=true) reproduces the committed bytes.
+* -text
