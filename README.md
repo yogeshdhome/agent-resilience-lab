@@ -10,6 +10,12 @@ A local research prototype for testing whether a tool-using agent's **business t
 
 The frozen benchmark executed the source archived in [provenance/extension-v2/source.zip](provenance/extension-v2/freeze.json), which is byte-identical to commit `6ec8ca37028ab830ebea50456fe49d491466fd4d`. Later commits fix defects found in review (see [Post-freeze changes](reviews/reproducibility_audit.md#post-freeze-changes-2026-12-02)), so `python -m benchmarks.extension_freeze` verifies the working tree only on that commit. The publication audit below checks the archived bytes and is valid on any later commit.
 
+That commit is tagged `benchmark-v2-freeze`. It predates `.gitattributes`, so on Windows clone it with line-ending conversion disabled before running the freeze check (the command also requires the recorded host environment):
+
+```powershell
+git -c core.autocrlf=false clone --branch benchmark-v2-freeze https://github.com/yogeshdhome/agent-resilience-lab.git agent-resilience-lab-freeze
+```
+
 ## Requirements
 
 - Python 3.12+ and [uv](https://docs.astral.sh/uv/).
