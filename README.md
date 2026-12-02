@@ -1,48 +1,69 @@
 # AgentResilience Lab
 
-[Recovery v2 results](docs/extension-benchmark-results.md) report 192 deterministic application attempts and 64 actual owned-worker termination trials. Under the fixture's durable idempotency contract, bounded retry and the two durable recovery policies each completed 24 of 24 application attempts and eight of eight process trials with zero observed critical violations. The same tests without deduplication exposed different safety outcomes even when completion counts matched. The study used known synthetic fixtures on one Windows host. [Canonical article](blog/canonical-publication.md) · [Release package](docs/release-package.md)
+A local research prototype for testing whether a tool-using agent's **business transaction** survives failure, not merely whether its process restarts. It drives a synthetic order-fulfillment workflow (reserve inventory, create shipment, notify) through injected response loss, definitive rejection and real owned-worker termination, then checks the outcome with a read-only verifier that reads the service's database rather than trusting the agent's claim.
 
-## Reproduce the V2 examples
+**Scope.** This is a focused transaction-recovery conformance study, not a general chaos-engineering framework. It contains one synthetic workflow, four deterministic recovery policies (A0 standard, A1 bounded retry, A2 durable checkpoints, A3 transaction-aware reconciliation), two downstream service contracts (no deduplication, durable idempotency), and an optional deterministic LangGraph adapter. It makes no LLM or provider calls. Model faults, tool schema faults, checkpoint-write faults, concurrent workers, compensation, OpenTelemetry export, a Linux process backend and CI are **not implemented**. The project name is provisional.
 
-From the repository root in PowerShell, install the locked optional agent dependencies and run the deterministic example, one application trial, and one owned-process trial:
+## Results
 
-```powershell
-uv sync --locked --extra agent
-uv run --locked --no-sync --extra agent python -m examples.adapters.langgraph_order
-uv run --locked --no-sync python -m agent_resilience.order.cli approved --variant A3 --drop-shipment-response --opaque-lookup --idempotency durable
-uv run --locked --no-sync python -m agent_resilience.order.crash_trial --variant A3 --window before_dispatch --idempotency durable
-```
+[Recovery v2 results](docs/extension-benchmark-results.md) report 192 deterministic application attempts and 64 actual owned-worker termination trials, all valid. Under the fixture's durable idempotency contract, bounded retry and the two durable recovery policies each completed 24 of 24 application attempts and eight of eight process trials with zero observed critical violations. Without deduplication, the same tests exposed different safety outcomes even when completion counts matched. Each cell repeats a small number of distinct deterministic conditions; results are descriptive, from known synthetic fixtures on one Windows host. [Canonical article](blog/canonical-publication.md) · [Release package](docs/release-package.md) · [Development report](docs/development-report.md)
 
-The process trial requires Windows Job Objects and ephemeral loopback access. The deterministic graph uses a local model stub. Re-score the retained benchmark without running new trials with `uv run --locked --no-sync python -m blog.audit_publication`. [Verified commands and figure regeneration](reviews/reproducibility_audit.md)
+The frozen benchmark executed the source archived in [provenance/extension-v2/source.zip](provenance/extension-v2/freeze.json), which is byte-identical to commit `6ec8ca37028ab830ebea50456fe49d491466fd4d`. Later commits fix defects found in review (see [Post-freeze changes](reviews/reproducibility_audit.md#post-freeze-changes-2026-12-02)), so `python -m benchmarks.extension_freeze` verifies the working tree only on that commit. The publication audit below checks the archived bytes and is valid on any later commit.
 
-The [development report](docs/development-report.md) summarizes the measured synthetic transaction-recovery results and links to the raw evidence. The unseen holdout is deferred.
+## Requirements
 
-Local conformance experiments for consequential agent tool writes. The first feature checks a synthetic receipt against independently read SQLite state and distinguishes an acknowledged commit, a rolled-back write and a commit with a suppressed response.
+- Python 3.12+ and [uv](https://docs.astral.sh/uv/).
+- Windows for the real process-termination trials (they use Windows Job Objects) and permission to bind an ephemeral loopback port. Application-level trials, the verifier and all audits run anywhere.
+- Evidence files are hash-bound. The repository's `.gitattributes` disables line-ending conversion; do not override it, or digest checks will fail.
 
 ## Run locally
 
-Requires Python 3.12+ and uv.
+From the repository root in PowerShell:
 
 ```powershell
-uv sync --locked
-uv run python -m agent_resilience.cli examples/receipt/control.json
-uv run python -m agent_resilience.cli examples/receipt/lost-response.json
-uv run python -m agent_resilience.cli examples/receipt/worker-crash.json
-uv run python -m pytest
-uv run ruff check .
-uv run python -m mypy src
+uv sync --locked --extra agent
+uv run --locked --no-sync python -m agent_resilience.order.cli approved
+uv run --locked --no-sync python -m agent_resilience.order.cli approved --variant A3 --drop-shipment-response --opaque-lookup --idempotency durable
+uv run --locked --no-sync python -m agent_resilience.order.crash_trial --variant A3 --window before_dispatch --idempotency durable
+uv run --locked --no-sync --extra agent python -m examples.adapters.langgraph_order
 ```
 
-Run from a writable working directory so each fixture can create and clean up its private SQLite directory. The lost-response example suppresses a response in-process. The worker-crash example requires Windows Job Objects and permission to connect to an ephemeral localhost port. It verifies a committed receipt while the first worker is alive, terminates its private job, and starts a replacement that reconciles through the surviving service. Set `RESILIENCE_TEST_LOOPBACK=1` to include both loopback cases in pytest. The project name and distribution license remain provisional.
+The order CLI also accepts `unapproved` and `out-of-stock`, `--variant A0..A3`, `--drop-shipment-response` or `--fail-before-shipment`, `--opaque-lookup` and `--idempotency none|durable`. The crash trial accepts `--window before_dispatch|after_commit_before_response`. A process trial takes roughly 10–25 seconds; a `{"status": "harness_error"}` result means the harness could not verify its fault window and recorded nothing as an outcome.
 
-The [order feature](specs/002-order-fulfillment/quickstart.md) runs the A0 order controls against a FastAPI fixture through an in-process ASGI transport. It reports candidate and verifier timing separately.
+The earlier single-write receipt fixture remains available:
 
 ```powershell
-uv run python -m agent_resilience.order.cli approved
-uv run python -m agent_resilience.order.cli unapproved
-uv run python -m agent_resilience.order.cli out-of-stock
+uv run --locked --no-sync python -m agent_resilience.cli examples/receipt/control.json
+uv run --locked --no-sync python -m agent_resilience.cli examples/receipt/lost-response.json
+uv run --locked --no-sync python -m agent_resilience.cli examples/receipt/worker-crash.json
 ```
 
-## Spec Kit structure
+Run from a writable working directory; each run creates and removes a private `.order-run-*` or `.receipt-run-*` directory there.
 
-Project principles are in [.specify/memory/constitution.md](.specify/memory/constitution.md). Feature 001 covers [receipt conformance](specs/001-receipt-conformance/spec.md). The active feature covers [order fulfillment](specs/002-order-fulfillment/spec.md). Existing Phase 0 evidence remains in research/ and benchmarks/. This repository uses the Spec Kit layout directly. Agent integration scaffolding is optional. [Spec Kit quickstart](https://github.github.com/spec-kit/quickstart)
+## Verify
+
+```powershell
+uv run --locked --no-sync --extra agent python -m pytest
+uv run --locked --no-sync ruff check .
+uv run --locked --no-sync python -m blog.audit_publication
+```
+
+Set `RESILIENCE_TEST_LOOPBACK=1` to include the real process and loopback tests in pytest (about four minutes). `blog.audit_publication` re-scores all 256 retained attempts against the frozen schedule, archived source and published counts without running new trials. Type checking uses `uv run --locked --no-sync python -m mypy src`; on hosts where Windows Application Control blocks mypy's compiled modules, see the [reproducibility audit](reviews/reproducibility_audit.md#post-freeze-changes-2026-12-02) for the substitute check that was run.
+
+## Repository layout
+
+| Path | Contents |
+|---|---|
+| `src/agent_resilience/order/` | Fixture service, reference workflow variants, read-only verifier, crash harness |
+| `src/agent_resilience/` | Earlier receipt fixture and the Windows Job Object supervisor |
+| `benchmarks/` | Protocols, frozen manifests, runners, analyzers and raw JSONL ledgers |
+| `provenance/` | Frozen source archives, schedules and digests |
+| `docs/`, `reviews/` | Results, architecture, threat model, audits and review records |
+| `specs/`, `.specify/` | Spec Kit features 001–004 and the project constitution |
+| `blog/` | Canonical article, platform drafts, figures and their generators |
+
+Project principles are in [.specify/memory/constitution.md](.specify/memory/constitution.md). The most recent feature is [004 recovery extension](specs/004-recovery-extension/spec.md). `AGENTS.md`, `KICKOFF.md` and `RESEARCH_PLAN.md` are the original instructions given to the coding agent that built the project; they describe a broader target than what was delivered.
+
+## License
+
+Released under the [MIT License](LICENSE). Third-party dependencies keep their own licenses; versions are pinned in `uv.lock`.

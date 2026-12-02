@@ -89,7 +89,7 @@ async def fulfill_with_agent(
             return {"rejection": "payload-mismatch"}
         return {"rejection": None}
 
-    builder = StateGraph(ProposalState)
+    builder: StateGraph[ProposalState, None, ProposalState, ProposalState] = StateGraph(ProposalState)
     builder.add_node("propose", model_step)
     builder.add_node("validate", validate_step)
     builder.add_edge(START, "propose")
@@ -105,7 +105,7 @@ async def fulfill_with_agent(
         request = ProposalRequest(cast(Operation, operation), Order.model_validate(payload))
         proposals += 1
         with tracing_context(enabled=False):
-            decision = await graph.ainvoke({"request": request})
+            decision = await graph.ainvoke(ProposalState(request=request))
         if decision["rejection"] is not None:
             raise ProposalBlocked(decision["rejection"])
 

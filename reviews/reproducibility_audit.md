@@ -53,3 +53,26 @@ The earlier V2 regression run used `RESILIENCE_TEST_LOOPBACK=1` and `uv run --ca
 The diagram PNGs are mobile layouts derived from the checked-in Mermaid architecture and sequence. The generator uses Matplotlib, and the canonical Markdown retains the Mermaid sources. [Original figure generator](../blog/generate_benchmark_figures.py) · [Closure asset generator](../blog/generate_closure_assets.py)
 
 This procedure verifies retained outputs, exact source bytes and the three local examples. It does not recover the original host environment or confer portable performance estimates. The local frozen ZIP is the provenance reference. The workspace has no publication commit, tag or configured remote. [Freeze manifest](../provenance/extension-v2/freeze.json)
+
+## Post-freeze changes (2026-12-02)
+
+An independent review corrected defects after the frozen run. Commit `6ec8ca37028ab830ebea50456fe49d491466fd4d` is byte-identical to the frozen source archive; `python -m benchmarks.extension_freeze` verifies the working tree against that archive and the recorded host environment, so it passes only on that commit. `python -m blog.audit_publication` verifies the archived bytes, ledger and published counts, and passes on later commits. The changes:
+
+- `.gitattributes` disables end-of-line conversion. Before it, a fresh Windows clone under Git's default `core.autocrlf=true` failed 10 archive tests and the publication audit because SHA-256 checks saw CRLF bytes. The committed blobs always matched the recorded digests.
+- The read-only verifier accepts one authoritative `reserve` 409 with no effects as a correct out-of-stock stop. Under durable replay the worker skips its pre-check, and the verifier previously scored that correct stop as a violation. Tests: `tests/test_order.py::test_out_of_stock_is_not_a_violation_under_either_contract` (8 cases) and `test_verifier_rejects_out_of_stock_claim_after_other_service_activity`.
+- Process-harness setup and replacement deadlines were raised from 10 s and 15 s to 30 s (`SETUP_DEADLINE_S`). Measured child startup plus barrier arrival took 4.5–7.3 s on the reference host, and 3 of 10 fresh runs of the documented crash example failed closed. The frozen run used the earlier limits.
+- `order/crash_child.py` and the LangGraph adapter now type-check. The crash-trial CLI also writes the harness-error message to stderr.
+
+Verification on Windows 11, Python 3.12.10:
+
+| Check | Result |
+|---|---|
+| `RESILIENCE_TEST_LOOPBACK=1 uv run --locked --no-sync --extra agent python -m pytest -q` in the working tree | 177 passed, exit 0 |
+| The same suite in a fresh clone with `.gitattributes` and the changes applied | 177 passed, exit 0 |
+| `python -m blog.audit_publication` in both trees | exit 0 |
+| `uv run --locked --no-sync ruff check .` | passed |
+| mypy 1.19.1 (pinned) | could not start: Windows Application Control blocked its compiled `librt` module |
+| mypy 1.17.1 built without compiled extensions, in a separate venv with the locked runtime and agent dependencies, `mypy src` | no issues in 20 source files |
+| Documented crash example, `--variant A3 --window before_dispatch --idempotency durable` | 33 of 34 runs valid after the change. One stopped with an unidentified harness error, which records no outcome. |
+
+The substitute mypy differs from the pinned version, so a run of mypy 1.19.1 on an unrestricted host is still outstanding.

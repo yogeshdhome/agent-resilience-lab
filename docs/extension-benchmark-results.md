@@ -1,6 +1,6 @@
 # Transaction recovery v2 benchmark results
 
-The approved, frozen public synthetic comparison completed all 256 planned attempts. All were valid, with no exclusions, missing pairs, unattempted slots, or harness errors. The application and actual process comparisons use separate denominators. This study uses known synthetic fixtures, deterministic repetitions and one Windows host. It did not reopen an independent holdout.
+The approved, frozen public synthetic comparison completed all 256 planned attempts. All were valid, with no exclusions, missing pairs, unattempted slots, or harness errors. The application and actual process comparisons use separate denominators. This study uses known synthetic fixtures, deterministic repetitions and one Windows host. Repetitions reproduce the same decisions and are not independent samples: each 24-attempt application cell covers 12 distinct conditions and each eight-attempt process cell covers four. It did not reopen an independent holdout.
 
 ## Application response-loss and rejection tests
 
@@ -35,6 +35,8 @@ Without deduplication, every critical violation involved two synthetic shipment 
 | Durable idempotency | A3 | 8 | 0 | 0 | 0 |
 
 Under no deduplication, A0 and A1 could not resume the scarce-stock order after its earlier reservation. The headroom group permitted a second reservation, which the verifier flagged. A2 resumed from its durable state and duplicated the shipment record in all four post-commit attempts. A3 completed all four post-commit attempts with authoritative lookup and stopped safely in all four pre-dispatch attempts when its persisted dispatch intent lacked authoritative evidence. A2 and A3 completed the same number of no-deduplication process attempts, in different windows.
+
+The durable contract also changes one worker behavior. When the service advertises durable replay, every reference arm skips its local stock pre-check and relies on the service's authoritative reservation decision, so a restarted worker can replay its earlier reservation. A0 and A1 complete the scarce-stock restarts under durable idempotency for that reason. The contract contrast therefore covers this pre-check change as well as service-side deduplication. (Disclosure added after an independent review on 2026-12-02; the frozen code and counts are unchanged.)
 
 ## Paired comparison
 

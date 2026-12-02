@@ -10,6 +10,11 @@ from typing import TYPE_CHECKING, TypedDict
 from .model import Claim, Experiment
 from .windows_job import CRASH_EXIT, OwnedProcess
 
+# Fail-closed deadline for child startup and barrier arrival. Measured child startup
+# (interpreter plus FastAPI/Uvicorn import) took 4.5-7.3 s on the reference host, so
+# a 10 s limit produced intermittent harness errors under ordinary host load.
+SETUP_DEADLINE_S = 30.0
+
 if TYPE_CHECKING:
     from .receipt import FaultController
 
@@ -26,8 +31,8 @@ class CrashEvidence(TypedDict):
     original_job_drained: bool
 
 
-def wait_for(path: Path, *owners: OwnedProcess) -> None:
-    deadline = monotonic() + 10
+def wait_for(path: Path, *owners: OwnedProcess, timeout: float = SETUP_DEADLINE_S) -> None:
+    deadline = monotonic() + timeout
     while not path.is_file():
         if any(owner.child.poll() is not None for owner in owners):
             raise OSError(f"fixture process exited before {path.name}")
@@ -68,7 +73,7 @@ def crash_trial(
                 if original.child.pid == replacement.child.pid:
                     raise OSError("replacement process identity is ambiguous")
                 replacement.release()
-                replacement_exit = replacement.child.wait(timeout=10)
+                replacement_exit = replacement.child.wait(timeout=SETUP_DEADLINE_S)
                 if replacement_exit != 0 or service.child.poll() is not None:
                     raise OSError("replacement or fixture service failed")
                 with closing(sqlite3.connect(state.as_uri() + "?mode=ro", uri=True)) as db:

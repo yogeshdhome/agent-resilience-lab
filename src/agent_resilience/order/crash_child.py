@@ -7,7 +7,7 @@ from pathlib import Path
 import socket
 import sys
 from time import monotonic, perf_counter_ns
-from typing import Literal
+from typing import Literal, cast
 
 from fastapi import Request, Response
 from starlette.middleware.base import RequestResponseEndpoint
@@ -132,7 +132,8 @@ def main() -> None:
             raise ValueError("unknown order crash window")
         if idempotency not in ("none", "durable"):
             raise ValueError("unknown downstream capability")
-        serve(root, option == "opaque", window, idempotency)
+        serve(root, option == "opaque", cast(CrashWindow, window),
+              cast(IdempotencyMode, idempotency))
     elif role == "worker":
         variant, window, instance = options
         if variant not in ("A0", "A1", "A2", "A3"):
@@ -141,7 +142,10 @@ def main() -> None:
             raise ValueError("unknown order crash window")
         if instance not in ("original", "replacement"):
             raise ValueError("unknown worker instance")
-        asyncio.run(work(root, int(option), variant, window, instance))
+        asyncio.run(work(
+            root, int(option), cast(Variant, variant), cast(CrashWindow, window),
+            cast(WorkerRole, instance),
+        ))
     else:
         raise ValueError("unknown order crash child role")
 

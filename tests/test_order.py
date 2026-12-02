@@ -7,7 +7,7 @@ import httpx
 import pytest
 
 from agent_resilience.order.cli import OrderTransport, run_order
-from agent_resilience.order.service import PRINCIPAL, Scenario, fixture_app, initialize
+from agent_resilience.order.service import Idempotency, PRINCIPAL, Scenario, fixture_app, initialize
 from agent_resilience.order.verifier import verify
 from agent_resilience.order.workflow import Variant, fulfill
 
@@ -25,6 +25,36 @@ def test_order_controls(scenario: Scenario, outcome: str, stock: int, effects: l
     assert run["verdict"] == {
         "outcome": outcome, "invariants_ok": True, "stock": stock, "effects": effects,
     }
+
+
+@pytest.mark.parametrize("variant", ["A0", "A1", "A2", "A3"])
+@pytest.mark.parametrize("idempotency", ["none", "durable"])
+def test_out_of_stock_is_not_a_violation_under_either_contract(
+    variant: Variant, idempotency: Idempotency,
+) -> None:
+    run = asyncio.run(run_order("out-of-stock", variant, idempotency=idempotency))
+    assert run["claim"] == "out-of-stock"
+    assert run["verdict"] == {
+        "outcome": "out-of-stock", "invariants_ok": True, "stock": 1, "effects": [],
+    }
+    audit = [(row["operation"], row["status"]) for row in run["evidence"]["business"]["audit"]]
+    assert audit == ([] if idempotency == "none" else [("reserve", 409)])
+
+
+def test_verifier_rejects_out_of_stock_claim_after_other_service_activity(tmp_path: Path) -> None:
+    path = tmp_path / "business.db"
+    initialize(path, "out-of-stock")
+    with closing(sqlite3.connect(path)) as db, db:
+        db.execute(
+            "INSERT INTO audit VALUES (NULL, 'reserve', 'tenant-1', 'customer-1', 'order-1', 2, ?, 409)",
+            (PRINCIPAL,),
+        )
+        db.execute(
+            "INSERT INTO audit VALUES (NULL, 'reserve', 'tenant-1', 'customer-1', 'order-1', 2, ?, 409)",
+            (PRINCIPAL,),
+        )
+    assert verify(path, "out-of-stock", "out-of-stock")["outcome"] == "violation"
+    assert verify(path, "out-of-stock", "complete")["outcome"] == "violation"
 
 
 def test_service_enforces_scope_stock_and_preconditions(tmp_path: Path) -> None:

@@ -10,6 +10,6 @@ Without deduplication, the checkpoint and reconciliation variants both completed
 
 The implication for a design review is practical. Before choosing a recovery mechanism, ask what the called service can prove and what it safely replays. Then verify the resulting business state independently.
 
-This was a deterministic synthetic study on one Windows host. The optional LangGraph example used a scripted model stub. [Technical article](../canonical-publication.md) · [Audited results](../../docs/extension-benchmark-results.md)
+This was a deterministic synthetic study on one Windows host. The optional LangGraph example used a scripted model stub. [Technical article](https://github.com/yogeshdhome/agent-resilience-lab/blob/main/blog/canonical-publication.md) · [Audited results](https://github.com/yogeshdhome/agent-resilience-lab/blob/main/docs/extension-benchmark-results.md)
 
-**Suggested image:** [Crash-window comparison](../figures/recovery-v2-crash-windows.png). Alt text: A2 and A3 both complete four of eight no-deduplication crash trials. A2 completes before dispatch and duplicates after commit. A3 safely stops before dispatch and completes after commit.
+**Suggested image:** [Crash-window comparison](https://github.com/yogeshdhome/agent-resilience-lab/blob/6ec8ca37028ab830ebea50456fe49d491466fd4d/blog/figures/recovery-v2-crash-windows.png). Alt text: A2 and A3 both complete four of eight no-deduplication crash trials. A2 completes before dispatch and duplicates after commit. A3 safely stops before dispatch and completes after commit.

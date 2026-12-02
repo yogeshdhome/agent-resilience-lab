@@ -1,8 +1,8 @@
 # Publication readiness assessment
 
-**Current verdict: READY AFTER MINOR CORRECTIONS**
+**Current verdict: READY AFTER COMMIT AND RELEASE TAG**
 
-See the final closure assessment below.
+See the independent review of 2026-12-02 at the end of this file. The earlier closure assessment is retained as history.
 
 ## Historical pre-V2 assessment
 
@@ -43,3 +43,30 @@ Remaining scientific limits are the known deterministic fixture groups, one Wind
 1. Confirm the exact publication destinations and public evidence and image URLs. The previous DEV.to article is verified. New account routes and artifact locations are pending. Replace local links with the approved public destinations and check each preview.
 2. For GitHub distribution, confirm the public name, license and notices, exact approved artifact list, repository and immutable source reference. This workspace has no configured remote, release tag or public URL.
 3. Approve external publication and any Git operations explicitly after reviewing the exact destination-ready package. No publication, push, release or new benchmark execution is authorized by this assessment.
+
+## Independent review, 2026-12-02
+
+A separate review session re-ran the project from a fresh clone and audited code, evidence and documents against AGENTS.md. It was a second pass by the same model family, not an external human review.
+
+**State at review.** Commit `6ec8ca37028ab830ebea50456fe49d491466fd4d` was already pushed to the public repository <https://github.com/yogeshdhome/agent-resilience-lab> on `main`, without a license file. The approval gate above had not yet recorded that push. That commit is byte-identical to the frozen benchmark source.
+
+| Finding | Severity | Resolution |
+|---|---|---|
+| Git for Windows (`core.autocrlf=true`) rewrote line endings on checkout, breaking every SHA-256 check: 10 test failures and a failed publication audit on a fresh Windows clone. Committed blobs matched all recorded digests. | Blocker | Added `.gitattributes` (`* -text`). A fresh checkout then passed the archive tests, the publication audit and the freeze verification. |
+| No license on a public repository. | Blocker | The owner selected MIT on 2026-12-02. Added `LICENSE` and `license = "MIT"` metadata. |
+| Readiness, release and reproducibility documents said no commit, remote or public URL existed. | Blocker | Updated here and in the release package. The README was rewritten to state scope, requirements and limits. |
+| `mypy src` was documented but never passed after the order crash child was added. A pure-Python mypy 1.17.1 reported five `arg-type` errors in `order/crash_child.py` and one `call-overload` error in the LangGraph adapter. | Blocker | Fixed; mypy 1.17.1 reports no issues in 20 files. Pinned mypy 1.19.1 is still blocked by Windows Application Control on this host. |
+| `out-of-stock --idempotency durable` scored a correct, effect-free stop as a violation, because the worker skips its pre-check under durable replay and the verifier required an empty audit. | Bug | The verifier now accepts exactly one authoritative stock rejection with no effects. Eight new parametrized cases and a negative test were added. The frozen benchmark never ran this scenario. |
+| The worker's pre-check change under durable replay was not disclosed as part of the contract contrast. | Disclosure | Added to the results report and the canonical and DEV.to articles. |
+| The documented crash trial failed closed with harness errors in 3 of 10 fresh runs. Measured child startup and barrier arrival took 4.5–7.3 s against a fixed 10 s deadline. | Bug | Setup and replacement deadlines raised to 30 s (`SETUP_DEADLINE_S`). The frozen run used the old limits. |
+| Platform drafts carried 42+ repository-relative links that break off GitHub. | Editorial | 56 links in the external drafts now point to GitHub. Code, evidence and figures are pinned to the executed commit; documents point to `main`. |
+| The article omitted close prior work listed in the project's own research ledger. | Editorial | Added SagaLLM, Cordon, Agentic Transaction, AgentChaos, ReliabilityBench and *Exercised, Rarely Recovered*. All six arXiv identifiers were checked against arXiv. |
+| Deterministic repetitions could read as independent samples. | Editorial | Distinct-condition counts are now stated in the results report and articles. |
+
+**Scope alignment.** The delivered system is a focused transaction-recovery conformance study. AGENTS.md also lists a generic fault-injection SDK, adapter protocols, model and tool-schema faults, checkpoint-write faults, concurrent workers with fencing, compensation, OpenTelemetry, CI and a Linux process backend; none are implemented. The README now says so. The LangGraph adapter sits in `src/agent_resilience/adapters` rather than `examples/adapters`, but it is optional and imported only with the `agent` extra.
+
+### Remaining approval gate
+
+1. Commit these corrections, then tag the executed-source commit `6ec8ca3` (for example `benchmark-v2-freeze`) and the corrected commit as the release.
+2. Decide whether `AGENTS.md`, `KICKOFF.md` and the superseded drafts (`blog/canonical-draft.md`, `blog/canonical-v2.md`, `blog/professional-version.md`, `blog/platform-drafts.md`) stay public. `AGENTS.md` is a member of the frozen source manifest, so keep it if you remove the others.
+3. Preview each platform draft before posting. No external publication was performed by the review.

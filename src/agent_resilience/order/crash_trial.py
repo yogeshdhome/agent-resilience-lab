@@ -12,7 +12,7 @@ from time import perf_counter_ns
 from typing import Literal, TypedDict, cast
 from uuid import uuid4
 
-from ..crash import wait_for
+from ..crash import SETUP_DEADLINE_S, wait_for
 from ..windows_job import CRASH_EXIT, OwnedProcess
 from .crash_child import CrashWindow, IdempotencyMode
 from .fixture import Fixture, known_fixture
@@ -216,7 +216,7 @@ def run_order_crash(
                     replacement.release()
                     restart_failure = None
                     try:
-                        replacement_exit = replacement.child.wait(timeout=15)
+                        replacement_exit = replacement.child.wait(timeout=SETUP_DEADLINE_S)
                     except TimeoutExpired:
                         replacement_exit = replacement.stop()
                         restart_failure = "replacement_timeout"
@@ -317,6 +317,7 @@ def main() -> None:
         )
     except (OSError, TimeoutError) as exc:
         print(json.dumps({"status": "harness_error", "error": type(exc).__name__}))
+        print(f"harness_error: {type(exc).__name__}: {exc}", file=sys.stderr)
         raise SystemExit(2) from None
     print(json.dumps(result))
     raise SystemExit(int(result["process_outcome"] in {"violation", "failed-restart"}))
