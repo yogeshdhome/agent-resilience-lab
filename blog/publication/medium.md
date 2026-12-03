@@ -22,7 +22,7 @@ An order-level operation key works in this fixture because each order has one re
 
 ## What the comparison showed
 
-The frozen study contained 192 application attempts and 64 actual worker-termination trials. It used four deterministic recovery policies and two service contracts. With durable idempotency, ordinary bounded retry completed 24/24 application attempts and 8/8 worker-termination trials, matching the checkpoint and reconciliation arms on observed outcomes. Each recorded zero critical violations in that contract.
+The frozen study contained 192 application attempts and 64 actual worker-termination trials. It used four deterministic recovery policies and two service contracts. With durable idempotency, ordinary bounded retry completed 24/24 application attempts and 8/8 worker-termination trials, matching the checkpoint and reconciliation arms on observed outcomes. Each recorded zero critical violations in that contract. When the service advertises that replay contract, the reference worker also defers its stock pre-check to the service, which is what lets a restarted worker finish the scarce-stock order.
 
 Without downstream deduplication, the process story changed. Checkpoint retry and transaction-aware reconciliation each completed four of eight trials. Checkpoint retry completed all four pre-dispatch trials and duplicated shipment records in the four post-commit trials. Reconciliation completed the four post-commit trials and stopped safely before dispatch when its pending intent could not prove nonapplication. The completion counts were identical. The exposure to duplicate effects was different. [Full results](https://github.com/yogeshdhome/agent-resilience-lab/blob/main/docs/extension-benchmark-results.md)
 
