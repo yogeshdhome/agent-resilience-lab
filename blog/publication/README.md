@@ -4,7 +4,7 @@ The [canonical article](../canonical-publication.md) is the reference for techni
 
 | Destination | Draft | Editorial treatment |
 |---|---|---|
-| DEV.to | [Flagship technical article](dev-to.md) | Implementation excerpts, benchmark tables and rendered figures for the technical follow-up |
+| DEV.to | [Flagship technical article](dev-to.md), [published 2026-12-02](https://dev.to/yogesh_dhome_9e0ea9a27ea5/your-ai-agent-recovered-but-did-your-business-transaction-31g3) | Implementation excerpts, benchmark tables and rendered figures for the technical follow-up |
 | Medium | [Architecture article](medium.md) | Service contracts, policy choice and crash-window trade-offs |
 | LinkedIn feed | [Research announcement](linkedin-post.md) | The practical finding and one compact figure |
 | LinkedIn Articles | [Engineering decision article](linkedin-article.md) | Separation of responsibilities and three decisions for a design review |
@@ -19,12 +19,12 @@ The previous DEV.to article was verified as the published companion. Every numbe
 
 | Destination | Before posting |
 |---|---|
-| All | Put the `#` heading into the platform's title field and delete it from the body. Once the DEV article is live, replace the GitHub links labelled "Full technical article", "Technical article" or "Case study article" with its URL. |
-| DEV.to | Use the italic subtitle as the description. Preview the six images and four Python blocks. |
-| Medium, Substack | Upload the figures instead of relying on image URLs. Set the canonical URL to the DEV article. |
+| All | Put the `#` heading into the platform's title field and delete it from the body. Full-article links already point to the [published DEV article](https://dev.to/yogesh_dhome_9e0ea9a27ea5/your-ai-agent-recovered-but-did-your-business-transaction-31g3). |
+| DEV.to | Published. The live version predates two wording fixes now in `dev-to.md`: the mypy sentence in the reproduction section and the UndoBench section reference (sections 2, 4.3 and 5–6). Edit those on DEV to match. |
+| Medium, Substack | Upload the figures instead of relying on image URLs. Set the canonical URL to https://dev.to/yogesh_dhome_9e0ea9a27ea5/your-ai-agent-recovered-but-did-your-business-transaction-31g3. |
 | Substack | Email subject: *The hardest part of restarting an agent is knowing what already happened*. |
 | LinkedIn post | The file is plain text, ready to paste. Attach `blog/figures/recovery-v2-crash-windows.png` with alt text: *A2 and A3 both complete four of eight no-deduplication crash trials. A2 completes before dispatch and duplicates after commit. A3 safely stops before dispatch and completes after commit.* |
 | LinkedIn article | Re-apply bold to the three questions in the editor and upload the figure. |
-| Personal site | Link the published DEV article as the full case study. |
+| Personal site | Ready; the case-study link points to the DEV article. |
 
 See the [publication gate](../../reviews/publication_readiness.md).
