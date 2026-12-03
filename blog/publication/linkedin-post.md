@@ -10,5 +10,5 @@ The implication for a design review is practical. Before choosing a recovery mec
 
 This was a deterministic synthetic study on one Windows host. The optional LangGraph example used a scripted model stub.
 
-Technical article: https://github.com/yogeshdhome/agent-resilience-lab/blob/main/blog/canonical-publication.md
+Technical article: https://dev.to/yogesh_dhome_9e0ea9a27ea5/your-ai-agent-recovered-but-did-your-business-transaction-31g3
 Audited results: https://github.com/yogeshdhome/agent-resilience-lab/blob/main/docs/extension-benchmark-results.md
